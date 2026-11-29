@@ -178,7 +178,7 @@ export default function HorizontalFilmstrip() {
                 <div className="mt-3.5 space-y-1.5 px-0.5">
                   <div className="flex items-center justify-between text-xs font-mono tracking-wider">
                     <span className="text-[var(--gold-deep)] uppercase font-medium truncate">
-                      REEL 0{idx + 1} <span className="hidden sm:inline">// {p.categoryLabel}</span>
+                      REEL 0{idx + 1} <span className="hidden sm:inline">&bull; {p.categoryLabel}</span>
                     </span>
                     <span className="shrink-0 text-[var(--ink-soft)] font-mono">{p.aspectRatio}</span>
                   </div>

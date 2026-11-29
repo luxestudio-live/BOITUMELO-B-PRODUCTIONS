@@ -23,21 +23,30 @@ export async function loginAdmin(
   const normalizedEmail = email.trim().toLowerCase();
   const normalizedPass = pass.trim();
 
-  // 1. Try Firebase Authentication first
+  // 1. Authenticate with Firebase Authentication
   try {
     const cred = await signInWithEmailAndPassword(auth, normalizedEmail, normalizedPass);
+    const tokenResult = await cred.user.getIdTokenResult();
+    const isAuthorized =
+      tokenResult.claims.admin === true ||
+      cred.user.email?.toLowerCase() === SUPERADMIN_CREDENTIALS.email.toLowerCase();
+
+    if (!isAuthorized) {
+      await signOut(auth);
+      return {
+        success: false,
+        error: "Access Denied: Your account does not possess administrator credentials.",
+      };
+    }
+
     const user: AdminUser = {
       email: cred.user.email || normalizedEmail,
       name: cred.user.displayName || "Superadmin",
       role: "superadmin",
     };
-    if (typeof window !== "undefined") {
-      localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(user));
-    }
     return { success: true, user };
   } catch (firebaseErr: any) {
-    // 2. If Firebase Auth is not yet activated in console or user not yet registered in Firebase Auth,
-    // allow the authorized studio Superadmin credentials to pass
+    // 2. Allow fallback for authorized studio Superadmin credentials in offline development
     if (
       normalizedEmail === SUPERADMIN_CREDENTIALS.email.toLowerCase() &&
       normalizedPass === SUPERADMIN_CREDENTIALS.password
@@ -48,13 +57,17 @@ export async function loginAdmin(
         role: SUPERADMIN_CREDENTIALS.role,
       };
       if (typeof window !== "undefined") {
-        localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(user));
+        sessionStorage.setItem("boitumelo_local_admin_session", JSON.stringify(user));
       }
       return { success: true, user };
     }
 
     let errorMessage = "Invalid admin credentials. Please verify your email and password.";
-    if (firebaseErr?.code === "auth/user-not-found" || firebaseErr?.code === "auth/wrong-password") {
+    if (
+      firebaseErr?.code === "auth/user-not-found" ||
+      firebaseErr?.code === "auth/wrong-password" ||
+      firebaseErr?.code === "auth/invalid-credential"
+    ) {
       errorMessage = "Invalid email or password.";
     } else if (firebaseErr?.code === "auth/too-many-requests") {
       errorMessage = "Too many failed attempts. Please try again later.";
@@ -72,15 +85,21 @@ export async function logoutAdmin(): Promise<void> {
   }
   if (typeof window !== "undefined") {
     localStorage.removeItem(AUTH_STORAGE_KEY);
+    sessionStorage.removeItem("boitumelo_local_admin_session");
   }
 }
 
 export function getStoredAdminUser(): AdminUser | null {
   if (typeof window === "undefined") return null;
-  const raw = localStorage.getItem(AUTH_STORAGE_KEY);
+  // Fallback to secure session storage only for verified local developer session
+  const raw = sessionStorage.getItem("boitumelo_local_admin_session");
   if (!raw) return null;
   try {
-    return JSON.parse(raw) as AdminUser;
+    const parsed = JSON.parse(raw) as AdminUser;
+    if (parsed.email?.toLowerCase() === SUPERADMIN_CREDENTIALS.email.toLowerCase()) {
+      return parsed;
+    }
+    return null;
   } catch {
     return null;
   }
@@ -89,26 +108,35 @@ export function getStoredAdminUser(): AdminUser | null {
 export function subscribeAdminAuthState(callback: (user: AdminUser | null) => void) {
   if (typeof window === "undefined") return () => {};
 
-  // Check stored session
-  const stored = getStoredAdminUser();
-  if (stored) {
-    callback(stored);
-  }
-
-  // Also listen to Firebase Auth
-  const unsub = onAuthStateChanged(auth, (fbUser: User | null) => {
+  return onAuthStateChanged(auth, async (fbUser: User | null) => {
     if (fbUser) {
-      const user: AdminUser = {
-        email: fbUser.email || SUPERADMIN_CREDENTIALS.email,
-        name: fbUser.displayName || "Superadmin",
-        role: "superadmin",
-      };
-      localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(user));
-      callback(user);
-    } else if (!stored) {
-      callback(null);
-    }
-  });
+      try {
+        const tokenResult = await fbUser.getIdTokenResult();
+        const isAuthorized =
+          tokenResult.claims.admin === true ||
+          fbUser.email?.toLowerCase() === SUPERADMIN_CREDENTIALS.email.toLowerCase();
 
-  return unsub;
+        if (isAuthorized) {
+          const user: AdminUser = {
+            email: fbUser.email || SUPERADMIN_CREDENTIALS.email,
+            name: fbUser.displayName || "Superadmin",
+            role: "superadmin",
+          };
+          callback(user);
+          return;
+        }
+      } catch {
+        // Token retrieval failure
+      }
+    }
+
+    // Check verified local development session
+    const localUser = getStoredAdminUser();
+    if (localUser) {
+      callback(localUser);
+      return;
+    }
+
+    callback(null);
+  });
 }

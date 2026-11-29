@@ -86,6 +86,7 @@ export default function BookingBriefWizard() {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isCompleted, setIsCompleted] = useState(false);
+  const [submissionError, setSubmissionError] = useState<string | null>(null);
   const [hasCopied, setHasCopied] = useState(false);
   const [referenceId, setReferenceId] = useState("");
 
@@ -157,16 +158,16 @@ STUDIO        : Melbourne & Sydney • Australia
     if (isSubmitting) return;
     if (validateStep(currentStep)) {
       setIsSubmitting(true);
+      setSubmissionError(null);
       try {
         const docId = await submitBookingBrief(formData);
         setReferenceId(docId.length > 8 ? `#BB-${docId.slice(0, 8).toUpperCase()}` : `#BB-${docId}`);
         setIsCompleted(true);
         window.scrollTo({ top: 180, behavior: "smooth" });
-      } catch (err) {
-        console.warn("Booking brief submission issue:", err);
-        setReferenceId(`#BB-BRIEF-${Math.floor(1000 + Math.random() * 9000)}`);
-        setIsCompleted(true);
-        window.scrollTo({ top: 180, behavior: "smooth" });
+      } catch {
+        setSubmissionError(
+          "We couldn't submit your booking brief just now. Your information is still saved in this wizard. Please check your connection and try again."
+        );
       } finally {
         setIsSubmitting(false);
       }
@@ -761,8 +762,25 @@ STUDIO        : Melbourne & Sydney • Australia
               </div>
 
               <div className="text-xs font-mono text-brand-teal/70 pt-2 border-t border-brand-teal/15">
-                *Discovery sessions are 30-minute introductory conversations held via Google Meet or phone. There is no fee or commitment required.
+                *Requested consultation slots are preferred times subject to creative director confirmation. There is no fee or booking deposit required.
               </div>
+            </div>
+          </div>
+        )}
+
+        {/* Submission Failure Alert */}
+        {submissionError && (
+          <div
+            role="alert"
+            aria-live="assertive"
+            className="mt-6 p-4 rounded-[2px] bg-red-50 border border-red-300 text-red-900 text-xs sm:text-sm font-sans flex items-start space-x-3 shadow-sm"
+          >
+            <AlertCircle className="w-5 h-5 text-red-600 flex-shrink-0 mt-0.5" />
+            <div className="space-y-1">
+              <p className="font-medium text-red-900">{submissionError}</p>
+              <p className="text-xs text-red-700 font-mono">
+                Your entries in steps 1 to 5 have been retained. Please click &quot;Retry Submission&quot; below or contact our production team at collaborate@boitumelobproductions.com.au.
+              </p>
             </div>
           </div>
         )}
@@ -802,6 +820,11 @@ STUDIO        : Melbourne & Sydney • Australia
                 <>
                   <Loader2 className="w-4 h-4 animate-spin" />
                   <span>Logging Brief...</span>
+                </>
+              ) : submissionError ? (
+                <>
+                  <span>Retry Submission</span>
+                  <Send className="w-4 h-4" />
                 </>
               ) : (
                 <>

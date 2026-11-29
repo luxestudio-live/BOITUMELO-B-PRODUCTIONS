@@ -4,6 +4,7 @@ import Image from "next/image";
 import VideoPlayer from "@/components/public/VideoPlayer";
 import ViewfinderHUD from "@/components/cinematic/ViewfinderHUD";
 import EditorialHeading from "@/components/public/EditorialHeading";
+import DynamicProjectDetail from "@/components/public/DynamicProjectDetail";
 import { sampleProjects } from "@/data/projects";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Film, MapPin, Calendar, Clock, Award, Quote, Clapperboard } from "lucide-react";
 
@@ -36,7 +37,9 @@ export function generateMetadata({ params }: ProjectPageProps) {
 
 export default function ProjectDetailPage({ params }: ProjectPageProps) {
   const currentIndex = sampleProjects.findIndex((p) => p.slug === params.slug);
-  if (currentIndex === -1) notFound();
+  if (currentIndex === -1) {
+    return <DynamicProjectDetail slug={params.slug} />;
+  }
 
   const project = sampleProjects[currentIndex];
   const nextIndex = (currentIndex + 1) % sampleProjects.length;

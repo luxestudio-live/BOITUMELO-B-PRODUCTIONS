@@ -169,6 +169,7 @@ export default function VideoPlayer({
         src={getAssetPath(src)}
         poster={getAssetPath(poster)}
         playsInline
+        preload="metadata"
         autoPlay={autoPlay}
         loop={loop}
         muted={isMuted}
@@ -182,7 +183,15 @@ export default function VideoPlayer({
         onClick={togglePlay}
         className={`w-full h-full ${isFullscreen ? "object-contain" : "object-cover"} cursor-pointer`}
         aria-label={title}
-      />
+      >
+        <track
+          kind="captions"
+          srcLang="en"
+          label="English Commentary"
+          src={getAssetPath("/captions/sample-commentary.vtt")}
+          default
+        />
+      </video>
 
       {/* Dynamic Optical Matte Bars (Scope 2.39:1 / Flat 1.85:1 / Broadcast 16:9) */}
       <div

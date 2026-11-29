@@ -30,6 +30,7 @@ import {
   Menu,
   LogOut,
   UserCheck,
+  Loader2,
 } from "lucide-react";
 import { sampleProjects, ProjectItem } from "@/data/projects";
 import { servicesData } from "@/data/services";
@@ -57,7 +58,7 @@ import {
   saveSettingsToFirestore,
   seedFirestoreWithDefaults,
 } from "@/lib/firebase-service";
-import { getStoredAdminUser, logoutAdmin, AdminUser } from "@/lib/admin-auth";
+import { subscribeAdminAuthState, logoutAdmin, AdminUser } from "@/lib/admin-auth";
 import AdminLoginForm from "./AdminLoginForm";
 
 type AdminTab =
@@ -79,12 +80,17 @@ export default function AdminDashboard() {
   const [testimonialsList, setTestimonialsList] = useState<Testimonial[]>(sampleTestimonials);
   const [enquiriesList, setEnquiriesList] = useState<MockEnquiry[]>(initialMockEnquiries);
   const [mediaList, setMediaList] = useState<MockMediaItem[]>(initialMockMedia);
+  const [enquiriesError, setEnquiriesError] = useState<string | null>(null);
 
-  // Check authentication session
+  // Authoritative Firebase Authentication session observer
   useEffect(() => {
-    const user = getStoredAdminUser();
-    setCurrentUser(user);
-    setIsAuthChecking(false);
+    const unsub = subscribeAdminAuthState((user) => {
+      setCurrentUser(user);
+      setIsAuthChecking(false);
+    });
+    return () => {
+      if (typeof unsub === "function") unsub();
+    };
   }, []);
 
   const handleSignOut = async () => {
@@ -134,26 +140,34 @@ export default function AdminDashboard() {
   const handleSeedFirestore = async () => {
     setIsSeeding(true);
     setSeedMessage(null);
-    const res = await seedFirestoreWithDefaults();
+    const res = await seedFirestoreWithDefaults({ overwrite: false });
     setIsSeeding(false);
     if (res.success) {
       setSeedMessage({
         type: "success",
-        text: "Success! All collections (projects, testimonials, settings, enquiries) have been written to Firebase Firestore. Refresh your Firebase Console now!",
+        text: `Safe initialization complete: ${res.createdCount} records initialized, ${res.skippedCount} existing customized records preserved.`,
       });
     } else {
       setSeedMessage({
         type: "error",
-        text: `Firestore error: ${res.error}. Go to Firebase Console > Firestore > Rules tab and set 'allow read, write: if true;' then click Publish.`,
+        text: `Firestore error: ${res.error}. Verify administrator authorization in Firestore rules.`,
       });
     }
   };
 
   // Subscribe to live Firebase Firestore updates
   useEffect(() => {
-    const unsubEnquiries = subscribeEnquiries((items) => {
-      setEnquiriesList(items);
-    });
+    const unsubEnquiries = subscribeEnquiries(
+      (items) => {
+        setEnquiriesList(items);
+        setEnquiriesError(null);
+      },
+      (error) => {
+        setEnquiriesError(
+          `Unable to access live enquiries: ${error.message || "Permissions denied"}. Verify administrator authorization in Firestore rules.`
+        );
+      }
+    );
 
     const unsubProjects = subscribeProjects((items) => {
       setProjectsList(items);
@@ -353,6 +367,18 @@ export default function AdminDashboard() {
           <div className="w-8 h-8 border-2 border-brand-gold border-t-transparent rounded-full animate-spin mx-auto" />
           <p className="tracking-widest uppercase text-[11px]">Loading Studio Portal...</p>
         </div>
+      </div>
+    );
+  }
+
+  // If still checking Firebase session, render high-contrast security verification splash
+  if (isAuthChecking) {
+    return (
+      <div className="min-h-screen bg-brand-teal flex flex-col items-center justify-center p-6 text-center space-y-4 text-white">
+        <Loader2 className="w-8 h-8 text-brand-gold animate-spin" />
+        <p className="text-xs font-mono uppercase tracking-[0.2em] text-slate-300">
+          Verifying Studio Security Session...
+        </p>
       </div>
     );
   }
@@ -1250,6 +1276,22 @@ export default function AdminDashboard() {
                   </button>
                 </div>
               </div>
+
+              {/* Live Connection Error Notice */}
+              {enquiriesError && (
+                <div
+                  role="alert"
+                  className="p-4 rounded-[2px] bg-red-50 border border-red-300 text-red-900 text-xs sm:text-sm font-sans flex items-start space-x-3 shadow-sm"
+                >
+                  <ShieldAlert className="w-5 h-5 text-red-600 flex-shrink-0 mt-0.5" />
+                  <div className="space-y-1">
+                    <p className="font-semibold text-red-900">{enquiriesError}</p>
+                    <p className="text-xs text-red-700 font-mono">
+                      Mock data is not displayed to prevent confusing demo records with production leads.
+                    </p>
+                  </div>
+                </div>
+              )}
 
               <div className="bg-white border border-brand-teal/15 rounded-sm overflow-hidden shadow-sm">
                 <div className="divide-y divide-brand-teal/15">

@@ -147,11 +147,17 @@ export default function CinematicHero() {
           loop
           muted
           playsInline
-          preload="auto"
+          preload="metadata"
           className="absolute inset-0 w-full h-full object-cover object-center"
           aria-hidden="true"
         >
           <source src={getAssetPath("/videos/hero-showreel.mp4")} type="video/mp4" />
+          <track
+            kind="captions"
+            srcLang="en"
+            label="Director Commentary"
+            src={getAssetPath("/captions/sample-commentary.vtt")}
+          />
         </video>
 
         {/* Cinematic Lighting Overlays with Directional Gradient to Guarantee Text Contrast */}

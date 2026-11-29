@@ -3,30 +3,54 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // Helper functions
+    // Helper functions for secure administrator authorization
+    // Requires either an explicit custom claim (admin: true) or verified studio superadmin email
     function isAuthenticatedAdmin() {
-      return request.auth != null;
+      return request.auth != null && (
+        request.auth.token.admin == true ||
+        (request.auth.token.email == "admin@boitumelobproductions.com" &&
+         (request.auth.token.email_verified == true || request.auth.token.firebase.sign_in_provider == "password"))
+      );
+    }
+
+    // Validation helper for inbound enquiry submissions
+    function isValidEnquiryCreate() {
+      let data = request.resource.data;
+      let allowedKeys = [
+        "type", "name", "email", "company", "phone", "service", 
+        "description", "message", "timeline", "budget", "preferredContact", 
+        "location", "discipline", "briefDetails", "status", "date", "createdAt"
+      ];
+
+      return data.keys().hasOnly(allowedKeys)
+        && data.type in ["contact", "booking-brief"]
+        && data.name is string && data.name.size() > 0 && data.name.size() <= 120
+        && data.email is string && data.email.size() > 3 && data.email.size() <= 150
+        && (data.status == "New")
+        && (!("description" in data) || (data.description is string && data.description.size() <= 5000))
+        && (!("message" in data) || (data.message is string && data.message.size() <= 10000))
+        && (!("company" in data) || (data.company is string && data.company.size() <= 150))
+        && (!("phone" in data) || (data.phone is string && data.phone.size() <= 50))
+        && (!("budget" in data) || (data.budget is string && data.budget.size() <= 100))
+        && (!("timeline" in data) || (data.timeline is string && data.timeline.size() <= 100));
     }
 
     // -------------------------------------------------------------------------
     // 1. INBOUND ENQUIRIES & BOOKING BRIEFS
-    // Anyone on the web can submit a contact form or booking brief.
-    // ONLY authenticated admins can view, update status, archive, or delete enquiries.
+    // Anyone on the web can submit a valid contact enquiry or booking brief.
+    // ONLY authenticated studio admins can view, update status, archive, or delete.
     // -------------------------------------------------------------------------
     match /enquiries/{enquiryId} {
-      // Public visitors can submit (create) inquiries
-      allow create: if request.resource.data.name is string 
-                    && request.resource.data.email is string
-                    && request.resource.data.name.size() > 0
-                    && request.resource.data.email.size() > 0;
+      // Public visitors can create an enquiry only if it conforms to the strict schema
+      allow create: if isValidEnquiryCreate();
 
-      // Only authenticated studio admin can read, change status, or delete inquiries
+      // Only authorized studio admin can read, update status, or delete enquiries
       allow read, update, delete: if isAuthenticatedAdmin();
     }
 
     // -------------------------------------------------------------------------
     // 2. PROJECTS CATALOGUE
-    // Anyone on the web can view projects on the portfolio and homepage.
+    // Anyone on the web can view published film projects.
     // ONLY authenticated admins can create, edit, feature, or delete film projects.
     // -------------------------------------------------------------------------
     match /projects/{projectId} {
@@ -37,7 +61,7 @@ service cloud.firestore {
     // -------------------------------------------------------------------------
     // 3. CLIENT TESTIMONIALS
     // Anyone on the web can read client reviews.
-    // ONLY authenticated admins can add or delete testimonials.
+    // ONLY authenticated admins can add, edit, or delete testimonials.
     // -------------------------------------------------------------------------
     match /testimonials/{testimonialId} {
       allow read: if true;
@@ -47,7 +71,7 @@ service cloud.firestore {
     // -------------------------------------------------------------------------
     // 4. SITE SETTINGS & SOCIAL CHANNELS (settings/site)
     // Anyone on the web can read studio brand info and social links.
-    // ONLY authenticated admins can edit studio phone, email, and social handles.
+    // ONLY authenticated admins can edit studio settings and brand tokens.
     // -------------------------------------------------------------------------
     match /settings/{settingDoc} {
       allow read: if true;

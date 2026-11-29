@@ -88,7 +88,7 @@ export default function CinematicTestimonials() {
         >
           <div className="flex items-center justify-between">
             <div className="inline-flex items-center space-x-2 px-3 py-1.5 bg-[var(--bg-soft)] rounded-[2px] text-xs font-mono uppercase tracking-wider text-[var(--gold-deep)] font-medium border border-[var(--line)] max-w-full">
-              <span className="truncate">Project: {current.projectTitle} // {current.serviceCategory}</span>
+              <span className="truncate">Project: {current.projectTitle} &bull; {current.serviceCategory}</span>
             </div>
             <Quote className="w-6 h-6 text-[var(--gold)] shrink-0 hidden sm:block" />
           </div>

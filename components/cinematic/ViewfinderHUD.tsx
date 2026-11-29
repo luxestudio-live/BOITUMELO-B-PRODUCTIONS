@@ -77,7 +77,7 @@ export default function ViewfinderHUD({
       stopTick();
       observer.disconnect();
     };
-  }, []);
+  }, [showTopBar]);
 
   return (
     <div

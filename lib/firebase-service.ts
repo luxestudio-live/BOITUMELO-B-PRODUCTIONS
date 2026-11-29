@@ -10,6 +10,7 @@ import {
   onSnapshot,
   query,
   orderBy,
+  where,
   serverTimestamp,
   Timestamp,
 } from "firebase/firestore";
@@ -55,105 +56,97 @@ export interface BookingWizardData {
 // ----------------------------------------------------
 
 export async function submitContactEnquiry(data: ContactFormData): Promise<string> {
-  try {
-    const docRef = await addDoc(collection(db, "enquiries"), {
-      type: "contact",
-      name: data.name,
-      email: data.email,
-      company: data.company || "",
-      phone: data.phone || "",
-      service: data.service,
-      description: data.description,
-      message: data.description,
-      timeline: data.timeline,
-      budget: data.budget,
-      preferredContact: data.preferredContact,
-      status: "New",
-      date: new Date().toLocaleDateString("en-AU", { day: "2-digit", month: "short", year: "numeric" }),
-      createdAt: serverTimestamp(),
-    });
-    return docRef.id;
-  } catch (error) {
-    console.warn("Firestore write error (using fallback):", error);
-    return `local-${Date.now()}`;
-  }
+  const docRef = await addDoc(collection(db, "enquiries"), {
+    type: "contact",
+    name: data.name.trim(),
+    email: data.email.trim(),
+    company: (data.company || "").trim(),
+    phone: (data.phone || "").trim(),
+    service: data.service,
+    description: data.description.trim(),
+    message: data.description.trim(),
+    timeline: data.timeline,
+    budget: data.budget,
+    preferredContact: data.preferredContact,
+    status: "New",
+    date: new Date().toLocaleDateString("en-AU", { day: "2-digit", month: "short", year: "numeric" }),
+    createdAt: serverTimestamp(),
+  });
+  return docRef.id;
 }
 
 export async function submitBookingBrief(data: BookingWizardData): Promise<string> {
-  try {
-    const docRef = await addDoc(collection(db, "enquiries"), {
-      type: "booking-brief",
-      name: data.name,
-      email: data.email,
-      company: data.company || "",
-      phone: data.phone || "",
-      service: data.discipline,
-      discipline: data.discipline,
-      description: data.description,
-      message: `${data.description}\n\nCreative Goals: ${data.creativeGoals}\nAudience: ${data.audience}\nConsultation: ${data.selectedDate} at ${data.selectedTimeSlot} (${data.consultationType})`,
-      timeline: data.timeline,
-      location: data.location,
-      budget: data.budget,
-      status: "New",
-      briefDetails: {
-        creativeGoals: data.creativeGoals,
-        audience: data.audience,
-        referenceLinks: data.referenceLinks || "",
-        specialRequirements: data.specialRequirements || "",
-        consultationType: data.consultationType,
-        selectedDate: data.selectedDate,
-        selectedTimeSlot: data.selectedTimeSlot,
-      },
-      date: new Date().toLocaleDateString("en-AU", { day: "2-digit", month: "short", year: "numeric" }),
-      createdAt: serverTimestamp(),
-    });
-    return docRef.id;
-  } catch (error) {
-    console.warn("Firestore write error (using fallback):", error);
-    return `brief-${Date.now()}`;
-  }
+  const docRef = await addDoc(collection(db, "enquiries"), {
+    type: "booking-brief",
+    name: data.name.trim(),
+    email: data.email.trim(),
+    company: (data.company || "").trim(),
+    phone: (data.phone || "").trim(),
+    service: data.discipline,
+    discipline: data.discipline,
+    description: data.description.trim(),
+    message: `${data.description.trim()}\n\nCreative Goals: ${data.creativeGoals.trim()}\nAudience: ${data.audience.trim()}\nRequested Consultation: ${data.selectedDate} at ${data.selectedTimeSlot} (${data.consultationType})`,
+    timeline: data.timeline,
+    location: data.location.trim(),
+    budget: data.budget,
+    status: "New",
+    briefDetails: {
+      creativeGoals: data.creativeGoals.trim(),
+      audience: data.audience.trim(),
+      referenceLinks: (data.referenceLinks || "").trim(),
+      specialRequirements: (data.specialRequirements || "").trim(),
+      consultationType: data.consultationType,
+      selectedDate: data.selectedDate,
+      selectedTimeSlot: data.selectedTimeSlot,
+    },
+    date: new Date().toLocaleDateString("en-AU", { day: "2-digit", month: "short", year: "numeric" }),
+    createdAt: serverTimestamp(),
+  });
+  return docRef.id;
 }
 
-export function subscribeEnquiries(onUpdate: (enquiries: MockEnquiry[]) => void) {
+export function subscribeEnquiries(
+  onUpdate: (enquiries: MockEnquiry[]) => void,
+  onError?: (error: Error) => void
+) {
   try {
     const q = query(collection(db, "enquiries"), orderBy("createdAt", "desc"));
     return onSnapshot(
       q,
       (snapshot) => {
-        if (!snapshot.empty) {
-          const items: MockEnquiry[] = snapshot.docs.map((docSnap) => {
-            const d = docSnap.data();
-            return {
-              id: docSnap.id,
-              name: d.name || "Anonymous",
-              email: d.email || "",
-              company: d.company || "",
-              phone: d.phone || "",
-              service: d.service || d.discipline || "General Production",
-              budget: d.budget || "TBD",
-              timeline: d.timeline || "TBD",
-              date: d.date || "Recent",
-              status: d.status || "New",
-              message: d.message || d.description || "",
-              type: d.type || (d.briefDetails ? "booking-brief" : "contact"),
-              location: d.location || "",
-              preferredContact: d.preferredContact || "",
-              briefDetails: d.briefDetails || null,
-            };
-          });
-          onUpdate(items);
-        } else {
-          // If Firestore is empty, provide initial mock enquiries as starter items
-          onUpdate(initialMockEnquiries);
-        }
+        const items: MockEnquiry[] = snapshot.docs.map((docSnap) => {
+          const d = docSnap.data();
+          return {
+            id: docSnap.id,
+            name: d.name || "Anonymous",
+            email: d.email || "",
+            company: d.company || "",
+            phone: d.phone || "",
+            service: d.service || d.discipline || "General Production",
+            budget: d.budget || "TBD",
+            timeline: d.timeline || "TBD",
+            date: d.date || "Recent",
+            status: d.status || "New",
+            message: d.message || d.description || "",
+            type: d.type || (d.briefDetails ? "booking-brief" : "contact"),
+            location: d.location || "",
+            preferredContact: d.preferredContact || "",
+            briefDetails: d.briefDetails || null,
+          };
+        });
+        onUpdate(items);
       },
       (error) => {
-        console.warn("Enquiries listener warning (falling back to local mock):", error);
-        onUpdate(initialMockEnquiries);
+        console.error("Firestore enquiries subscription error:", error);
+        if (onError) {
+          onError(error);
+        } else {
+          onUpdate([]);
+        }
       }
     );
-  } catch {
-    onUpdate(initialMockEnquiries);
+  } catch (err: any) {
+    if (onError) onError(err);
     return () => {};
   }
 }
@@ -218,6 +211,28 @@ export async function saveProjectToFirestore(project: ProjectItem): Promise<void
     }, { merge: true });
   } catch (error) {
     console.warn("Could not save project to Firestore:", error);
+  }
+}
+
+export async function getProjectBySlug(slug: string): Promise<ProjectItem | null> {
+  try {
+    // 1. Check direct doc ID match first
+    const directDoc = await getDoc(doc(db, "projects", slug));
+    if (directDoc.exists()) {
+      return { ...(directDoc.data() as ProjectItem), id: directDoc.id };
+    }
+
+    // 2. Query by slug property
+    const q = query(collection(db, "projects"), where("slug", "==", slug));
+    const snap = await getDocs(q);
+    if (!snap.empty) {
+      const first = snap.docs[0];
+      return { ...(first.data() as ProjectItem), id: first.id };
+    }
+    return null;
+  } catch (error) {
+    console.warn("Could not retrieve project by slug from Firestore:", error);
+    return null;
   }
 }
 
@@ -315,61 +330,77 @@ export async function saveSettingsToFirestore(settings: any): Promise<void> {
 }
 
 // ----------------------------------------------------
-// ONE-CLICK SEED ALL DEFAULTS TO FIRESTORE
+// SAFE ONE-CLICK SEED ALL DEFAULTS TO FIRESTORE
+// Checks existence before write to never overwrite customized production records.
 // ----------------------------------------------------
 
-export async function seedFirestoreWithDefaults(): Promise<{ success: boolean; error?: string }> {
+export async function seedFirestoreWithDefaults(
+  options: { overwrite?: boolean } = {}
+): Promise<{ success: boolean; createdCount: number; skippedCount: number; error?: string }> {
   try {
-    // 1. Projects
+    let createdCount = 0;
+    let skippedCount = 0;
+
+    // 1. Projects (preserve custom administrator changes)
     for (const p of sampleProjects) {
-      await setDoc(doc(db, "projects", p.id), {
-        ...p,
-        createdAt: serverTimestamp(),
-      }, { merge: true });
+      const pRef = doc(db, "projects", p.id);
+      const existing = await getDoc(pRef);
+      if (!existing.exists() || options.overwrite) {
+        await setDoc(pRef, {
+          ...p,
+          createdAt: serverTimestamp(),
+          updatedAt: serverTimestamp(),
+        }, { merge: true });
+        createdCount++;
+      } else {
+        skippedCount++;
+      }
     }
 
-    // 2. Testimonials
+    // 2. Testimonials (preserve custom administrator additions)
     for (const t of sampleTestimonials) {
-      await setDoc(doc(db, "testimonials", t.id), {
-        ...t,
-        createdAt: serverTimestamp(),
-      }, { merge: true });
+      const tRef = doc(db, "testimonials", t.id);
+      const existing = await getDoc(tRef);
+      if (!existing.exists() || options.overwrite) {
+        await setDoc(tRef, {
+          ...t,
+          createdAt: serverTimestamp(),
+          updatedAt: serverTimestamp(),
+        }, { merge: true });
+        createdCount++;
+      } else {
+        skippedCount++;
+      }
     }
 
-    // 3. Settings
-    await setDoc(doc(db, "settings", "site"), {
-      studioName: siteConfig.name,
-      tagline: siteConfig.tagline,
-      supportingCopy: siteConfig.supportingCopy,
-      email: siteConfig.email,
-      phone: siteConfig.phone,
-      whatsapp: siteConfig.whatsappDisplay,
-      instagram: siteConfig.instagram,
-      tiktok: siteConfig.tiktok,
-      facebook: siteConfig.facebook,
-      vimeo: siteConfig.vimeo,
-      brandGold: "#B08D57",
-      brandTeal: "#0B1320",
-      seoDescription: "Videographer in Northern Adelaide, South Australia. Professional filming and editing for business, real estate, parties and events.",
-      updatedAt: serverTimestamp(),
-    }, { merge: true });
+    // 3. Settings (preserve custom live contact and social handles)
+    const settingsRef = doc(db, "settings", "site");
+    const existingSettings = await getDoc(settingsRef);
+    if (!existingSettings.exists() || options.overwrite) {
+      await setDoc(settingsRef, {
+        studioName: siteConfig.name,
+        tagline: siteConfig.tagline,
+        supportingCopy: siteConfig.supportingCopy,
+        email: siteConfig.email,
+        phone: siteConfig.phone,
+        whatsapp: siteConfig.whatsappDisplay,
+        instagram: siteConfig.instagram,
+        tiktok: siteConfig.tiktok,
+        facebook: siteConfig.facebook,
+        vimeo: siteConfig.vimeo,
+        brandGold: "#B08D57",
+        brandTeal: "#0B1320",
+        seoDescription: "Videographer in Northern Adelaide, South Australia. Professional filming and editing for business, real estate, parties and events.",
+        createdAt: serverTimestamp(),
+        updatedAt: serverTimestamp(),
+      }, { merge: true });
+      createdCount++;
+    } else {
+      skippedCount++;
+    }
 
-    // 4. Starter Enquiry
-    const starterEnquiry: ContactFormData = {
-      name: "Marcus Aurelius",
-      email: "marcus@adelaidewines.com.au",
-      company: "Adelaide Hills Vineyards",
-      phone: "0412 345 678",
-      service: "Business Videos",
-      description: "Looking for a 2-minute brand video showcasing our autumn pruning and cellar door experience.",
-      timeline: "Q1 2026",
-      budget: "$5,000 – $10,000 AUD",
-      preferredContact: "email",
-    };
-    await submitContactEnquiry(starterEnquiry);
-
-    return { success: true };
+    return { success: true, createdCount, skippedCount };
   } catch (err: any) {
-    return { success: false, error: err.message || "Permissions denied" };
+    return { success: false, createdCount: 0, skippedCount: 0, error: err.message || "Permissions denied" };
   }
 }

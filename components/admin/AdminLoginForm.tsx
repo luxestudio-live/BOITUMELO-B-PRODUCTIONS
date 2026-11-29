@@ -77,7 +77,7 @@ export default function AdminLoginForm({ onSuccess }: AdminLoginFormProps) {
             alt="BOITUMELO B PRODUCTIONS"
             width={160}
             height={34}
-            className="h-7 w-auto object-contain"
+            className="h-7 w-auto object-contain brightness-0 invert opacity-90"
           />
         </Link>
         <Link

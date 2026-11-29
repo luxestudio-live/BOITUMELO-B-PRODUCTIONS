@@ -51,6 +51,7 @@ export default function ContactForm() {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
+  const [submissionError, setSubmissionError] = useState<string | null>(null);
   const [referenceId, setReferenceId] = useState("");
 
   const validate = () => {
@@ -70,17 +71,19 @@ export default function ContactForm() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (isSubmitting) return;
     if (!validate()) return;
 
     setIsSubmitting(true);
+    setSubmissionError(null);
     try {
       const docId = await submitContactEnquiry(formData);
       setReferenceId(docId.length > 8 ? `#BB-${docId.slice(0, 8).toUpperCase()}` : `#BB-${docId}`);
       setIsSuccess(true);
-    } catch (err) {
-      console.warn("Enquiry submission issue:", err);
-      setReferenceId(`#BB-${Math.floor(1000 + Math.random() * 9000)}`);
-      setIsSuccess(true);
+    } catch {
+      setSubmissionError(
+        "We couldn't submit your enquiry just now. Your information is still available. Please try again."
+      );
     } finally {
       setIsSubmitting(false);
     }
@@ -274,6 +277,23 @@ export default function ContactForm() {
         )}
       </div>
 
+      {/* Submission Failure Alert */}
+      {submissionError && (
+        <div
+          role="alert"
+          aria-live="assertive"
+          className="p-4 rounded-[2px] bg-red-50 border border-red-300 text-red-900 text-xs sm:text-sm font-sans flex items-start space-x-3 shadow-sm"
+        >
+          <AlertCircle className="w-5 h-5 text-red-600 flex-shrink-0 mt-0.5" />
+          <div className="space-y-1">
+            <p className="font-medium text-red-900">{submissionError}</p>
+            <p className="text-xs text-red-700 font-mono">
+              Please click &quot;Retry Submission&quot; below or reach our producers directly at collaborate@boitumelobproductions.com.au.
+            </p>
+          </div>
+        </div>
+      )}
+
       {/* Submit Button */}
       <div className="pt-2">
         <button
@@ -285,6 +305,11 @@ export default function ContactForm() {
             <>
               <Loader2 className="w-4 h-4 animate-spin" />
               <span>Sending enquiry...</span>
+            </>
+          ) : submissionError ? (
+            <>
+              <span>Retry Submission</span>
+              <Send className="w-4 h-4" />
             </>
           ) : (
             <>
