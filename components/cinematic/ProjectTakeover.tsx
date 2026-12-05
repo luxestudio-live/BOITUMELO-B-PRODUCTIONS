@@ -1,29 +1,18 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { sampleProjects, ProjectItem } from "@/data/projects";
+import { sampleProjects } from "@/data/projects";
 import { ArrowUpRight, Play, Film, Volume2, VolumeX } from "lucide-react";
 import { getAssetPath } from "@/lib/asset-path";
-import { subscribeProjects } from "@/lib/firebase-service";
 
 export default function ProjectTakeover() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [isMuted, setIsMuted] = useState(true);
-  const [projects, setProjects] = useState<ProjectItem[]>(sampleProjects);
 
-  useEffect(() => {
-    const unsub = subscribeProjects((items) => {
-      if (items && items.length > 0) {
-        setProjects(items);
-      }
-    });
-    return () => unsub();
-  }, []);
-
-  const project = projects.find((p) => p.featured) || projects[0] || sampleProjects[0];
+  const project = sampleProjects[0];
 
   const toggleVideoPlayback = () => {
     if (!videoRef.current) return;
