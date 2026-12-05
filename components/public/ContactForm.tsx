@@ -6,13 +6,11 @@ import CustomSelect, { SelectOption } from "./CustomSelect";
 import { submitContactEnquiry } from "@/lib/firebase-service";
 
 const SERVICE_OPTIONS: SelectOption[] = [
-  { value: "business-videos", label: "Business Videos", sublabel: "Filming & Editing for Local Companies" },
-  { value: "real-estate-videos", label: "Real Estate Videos", sublabel: "Property & Architectural Showcases" },
-  { value: "events-parties", label: "Events & Celebrations", sublabel: "Parties, Anniversaries & Gatherings" },
-  { value: "documentary-film", label: "Documentary & Film", sublabel: "Cultural & Narrative Storytelling" },
-  { value: "music-videos", label: "Music Videos", sublabel: "Stylised Performance Cinema" },
-  { value: "brand-commercials", label: "Brand & Commercial Cinema", sublabel: "Broadcast & Digital Campaigns" },
-  { value: "other", label: "Other Visual Project", sublabel: "Bespoke Production Scope" },
+  { value: "business-videos", label: "Businesses", sublabel: "Filming & Editing for Local Businesses" },
+  { value: "real-estate-videos", label: "Real Estate", sublabel: "Property Walkthroughs & Listing Videos" },
+  { value: "music-videos", label: "Music Videos", sublabel: "Performance & Visual Storytelling" },
+  { value: "events-parties", label: "Events", sublabel: "Milestones, Corporate & Community Events" },
+  { value: "other", label: "Other Video Project", sublabel: "Custom Filming or Editing Scope" },
 ];
 
 const TIMELINE_OPTIONS: SelectOption[] = [
@@ -20,19 +18,6 @@ const TIMELINE_OPTIONS: SelectOption[] = [
   { value: "within-3-months", label: "Within 1–3 months" },
   { value: "within-6-months", label: "3–6 months" },
   { value: "exploratory", label: "Flexible / Planning Stage" },
-];
-
-const BUDGET_OPTIONS: SelectOption[] = [
-  { value: "$15k-$25k", label: "$15,000 – $25,000 AUD" },
-  { value: "$25k-$50k", label: "$25,000 – $50,000 AUD" },
-  { value: "$50k-$100k", label: "$50,000 – $100,000 AUD" },
-  { value: "$100k+", label: "$100,000+ AUD" },
-];
-
-const CONTACT_PREF_OPTIONS: SelectOption[] = [
-  { value: "email", label: "Email (Written Brief & Estimate)" },
-  { value: "phone", label: "Phone / Direct Consultation" },
-  { value: "video-call", label: "Video Call (Google Meet)" },
 ];
 
 export default function ContactForm() {
@@ -44,8 +29,7 @@ export default function ContactForm() {
     service: "business-videos",
     description: "",
     timeline: "within-3-months",
-    budget: "$15k-$25k",
-    preferredContact: "email",
+    budget: "",
   });
 
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -58,12 +42,12 @@ export default function ContactForm() {
     const newErrors: Record<string, string> = {};
     if (!formData.name.trim()) newErrors.name = "Please enter your full name.";
     if (!formData.email.trim()) {
-      newErrors.email = "Please enter your email address so our producers can reply.";
+      newErrors.email = "Please enter your email address so we can reply.";
     } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
-      newErrors.email = "Please enter a valid email address (e.g. name@organisation.com.au).";
+      newErrors.email = "Please enter a valid email address (e.g. name@example.com.au).";
     }
     if (!formData.description.trim()) {
-      newErrors.description = "Please share a few details about your project or story concept.";
+      newErrors.description = "Please share a few details about your project or video goals.";
     }
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
@@ -82,7 +66,7 @@ export default function ContactForm() {
       setIsSuccess(true);
     } catch {
       setSubmissionError(
-        "We couldn't submit your enquiry just now. Your information is still available. Please try again."
+        "We couldn't submit your enquiry just now. Your information is still saved in the form. Please try again."
       );
     } finally {
       setIsSubmitting(false);
@@ -100,7 +84,7 @@ export default function ContactForm() {
             Enquiry Received
           </h3>
           <p className="text-sm text-brand-teal/80 max-w-md mx-auto leading-relaxed">
-            Thank you, <strong className="text-brand-teal font-semibold">{formData.name}</strong>. Your enquiry has been received by our production desk. Our creative producing team reviews all briefs directly and will respond within one business day.
+            Thank you, <strong className="text-brand-teal font-semibold">{formData.name}</strong>. Your message has been received and will be reviewed shortly.
           </p>
         </div>
         <div className="p-4 bg-white border border-brand-teal/20 rounded-sm max-w-sm mx-auto text-xs font-mono text-[var(--gold-deep)] font-semibold">
@@ -118,8 +102,7 @@ export default function ContactForm() {
               service: "business-videos",
               description: "",
               timeline: "within-3-months",
-              budget: "$15k-$25k",
-              preferredContact: "email",
+              budget: "",
             });
           }}
           className="text-xs uppercase font-mono tracking-widest text-brand-teal/70 hover:text-brand-teal underline pt-2 inline-block"
@@ -145,7 +128,7 @@ export default function ContactForm() {
             maxLength={120}
             value={formData.name}
             onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-            placeholder="e.g. Marcus Thorne"
+            placeholder="Your full name"
             className="w-full bg-[#F8F9FA] border border-brand-teal/20 focus:border-brand-gold focus:bg-white px-4 py-3 rounded-sm text-base sm:text-sm text-brand-teal placeholder-[#5A6778] focus:outline-none transition-colors"
           />
           {errors.name && (
@@ -168,7 +151,7 @@ export default function ContactForm() {
             maxLength={160}
             value={formData.email}
             onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-            placeholder="m.thorne@example.com.au"
+            placeholder="you@example.com.au"
             className="w-full bg-[#F8F9FA] border border-brand-teal/20 focus:border-brand-gold focus:bg-white px-4 py-3 rounded-sm text-base sm:text-sm text-brand-teal placeholder-[#5A6778] focus:outline-none transition-colors"
           />
           {errors.email && (
@@ -181,10 +164,10 @@ export default function ContactForm() {
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-        {/* Company / Artist Name */}
+        {/* Company / Organisation */}
         <div className="space-y-2">
           <label htmlFor="company" className="block text-xs font-mono uppercase tracking-wider text-brand-teal/80 font-medium">
-            Organisation / Artist (Optional)
+            Business / Organisation (Optional)
           </label>
           <input
             id="company"
@@ -192,7 +175,7 @@ export default function ContactForm() {
             maxLength={150}
             value={formData.company}
             onChange={(e) => setFormData({ ...formData, company: e.target.value })}
-            placeholder="e.g. Melbourne Contemporary Arts"
+            placeholder="Your business or artist name"
             className="w-full bg-[#F8F9FA] border border-brand-teal/20 focus:border-brand-gold focus:bg-white px-4 py-3 rounded-sm text-base sm:text-sm text-brand-teal placeholder-[#5A6778] focus:outline-none transition-colors"
           />
         </div>
@@ -215,10 +198,10 @@ export default function ContactForm() {
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-        {/* Service Interested In */}
+        {/* Project Type */}
         <CustomSelect
           id="service"
-          label="Production Discipline"
+          label="Project Type"
           value={formData.service}
           onChange={(val) => setFormData({ ...formData, service: val })}
           options={SERVICE_OPTIONS}
@@ -234,23 +217,19 @@ export default function ContactForm() {
         />
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-        {/* Budget Guidance */}
-        <CustomSelect
+      {/* Custom Customer Budget Amount */}
+      <div className="space-y-2">
+        <label htmlFor="budget" className="block text-xs font-mono uppercase tracking-wider text-brand-teal font-medium">
+          Your Budget (AUD)
+        </label>
+        <input
           id="budget"
-          label="Budget Range (AUD)"
+          type="text"
+          maxLength={80}
           value={formData.budget}
-          onChange={(val) => setFormData({ ...formData, budget: val })}
-          options={BUDGET_OPTIONS}
-        />
-
-        {/* Preferred Contact Method */}
-        <CustomSelect
-          id="preferredContact"
-          label="Preferred Contact Method"
-          value={formData.preferredContact}
-          onChange={(val) => setFormData({ ...formData, preferredContact: val })}
-          options={CONTACT_PREF_OPTIONS}
+          onChange={(e) => setFormData({ ...formData, budget: e.target.value })}
+          placeholder="Enter your budget amount (e.g. $1,500 AUD)"
+          className="w-full bg-[#F8F9FA] border border-brand-teal/20 focus:border-brand-gold focus:bg-white px-4 py-3 rounded-sm text-base sm:text-sm text-brand-teal placeholder-[#5A6778] focus:outline-none transition-colors"
         />
       </div>
 
@@ -266,7 +245,7 @@ export default function ContactForm() {
           maxLength={2500}
           value={formData.description}
           onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-          placeholder="Describe your story, intended audience, references, or key deliverables..."
+          placeholder="Describe your video, intended audience, references, or key moments you want captured..."
           className="w-full bg-[#F8F9FA] border border-brand-teal/20 focus:border-brand-gold focus:bg-white p-4 rounded-sm text-base sm:text-sm text-brand-teal placeholder-[#5A6778] focus:outline-none transition-colors"
         />
         {errors.description && (
@@ -288,7 +267,7 @@ export default function ContactForm() {
           <div className="space-y-1">
             <p className="font-medium text-red-900">{submissionError}</p>
             <p className="text-xs text-red-700 font-mono">
-              Please click &quot;Retry Submission&quot; below or reach our producers directly at collaborate@boitumelobproductions.com.au.
+              Please click &quot;Retry Submission&quot; below to try sending again.
             </p>
           </div>
         </div>
@@ -319,10 +298,9 @@ export default function ContactForm() {
           )}
         </button>
         <span className="block text-xs font-mono text-[var(--ink-soft)] mt-3">
-          *Every enquiry is reviewed directly by our directors in Melbourne & Sydney. We never share your details.
+          *Every enquiry is reviewed directly in Northern Adelaide, South Australia. We never share your details.
         </span>
       </div>
     </form>
   );
 }
-

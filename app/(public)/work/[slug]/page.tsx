@@ -1,12 +1,10 @@
-import { notFound } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 import VideoPlayer from "@/components/public/VideoPlayer";
-import ViewfinderHUD from "@/components/cinematic/ViewfinderHUD";
 import EditorialHeading from "@/components/public/EditorialHeading";
 import DynamicProjectDetail from "@/components/public/DynamicProjectDetail";
 import { sampleProjects } from "@/data/projects";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Film, MapPin, Calendar, Clock, Award, Quote, Clapperboard } from "lucide-react";
+import { ArrowLeft, ArrowRight, Award } from "lucide-react";
 
 interface ProjectPageProps {
   params: {
@@ -22,7 +20,7 @@ export function generateStaticParams() {
 
 export function generateMetadata({ params }: ProjectPageProps) {
   const project = sampleProjects.find((p) => p.slug === params.slug);
-  if (!project) return { title: "Project Not Found" };
+  if (!project) return { title: "Story Not Found" };
 
   return {
     title: `${project.title} | BOITUMELO B PRODUCTIONS`,
@@ -51,11 +49,11 @@ export default function ProjectDetailPage({ params }: ProjectPageProps) {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="mb-8">
           <Link
-            href="/work"
+            href="/journal"
             className="inline-flex items-center space-x-2 text-xs uppercase font-mono tracking-[0.2em] text-brand-teal/70 hover:text-brand-gold transition-colors py-1"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
-            <span>Back to All Projects</span>
+            <span>Back to Journal</span>
           </Link>
         </div>
 
@@ -85,36 +83,30 @@ export default function ProjectDetailPage({ params }: ProjectPageProps) {
         </div>
       </section>
 
-      {/* 02: Full-Width Cinematic Video Player Feature with Viewfinder Overlay */}
+      {/* 02: Clean Video Player Feature */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="space-y-3">
-          <VideoPlayer
-            src={project.fullVideoUrl}
-            poster={project.heroPoster}
-            title={project.title}
-            aspectRatio="aspect-[16/9]"
-          />
-          <div className="flex items-center justify-between text-xs font-mono text-brand-teal/70 px-1">
-            <span>DCI 4K Exhibition Master</span>
-            <span>Ambisonic 5.1 Surround Mastering</span>
-          </div>
-        </div>
+        <VideoPlayer
+          src={project.fullVideoUrl}
+          poster={project.heroPoster}
+          title={project.title}
+          aspectRatio="aspect-[16/9]"
+        />
       </section>
 
-      {/* 03: Structured Production Overview & Metadata Matrix */}
+      {/* 03: Structured Overview Matrix (No client name, no camera specs) */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 p-8 bg-white border border-brand-teal/15 rounded-sm shadow-sm">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 p-8 bg-white border border-brand-teal/15 rounded-sm shadow-sm">
           <div>
             <span className="text-xs uppercase font-mono tracking-wider text-[var(--gold-deep)] font-semibold block">
-              Client / Commissioner
+              Category
             </span>
             <p className="text-sm font-medium text-brand-teal mt-1">
-              {project.client}
+              {project.categoryLabel}
             </p>
           </div>
           <div>
             <span className="text-xs uppercase font-mono tracking-wider text-[var(--gold-deep)] font-semibold block">
-              Filming Location
+              Location
             </span>
             <p className="text-sm font-medium text-brand-teal mt-1">
               {project.location}
@@ -122,30 +114,22 @@ export default function ProjectDetailPage({ params }: ProjectPageProps) {
           </div>
           <div>
             <span className="text-xs uppercase font-mono tracking-wider text-[var(--gold-deep)] font-semibold block">
-              Aspect Ratio & Glass
+              Duration
             </span>
             <p className="text-sm font-medium text-brand-teal mt-1">
-              {project.aspectRatio}
-            </p>
-          </div>
-          <div>
-            <span className="text-xs uppercase font-mono tracking-wider text-[var(--gold-deep)] font-semibold block">
-              Camera System
-            </span>
-            <p className="text-sm font-medium text-brand-teal mt-1">
-              {project.cameraFormat}
+              {project.duration}
             </p>
           </div>
         </div>
       </section>
 
-      {/* 04: Story, Creative Challenge & Direction */}
+      {/* 04: Story, Challenge & Direction */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           <div className="lg:col-span-4 space-y-8">
             <div className="p-8 bg-brand-teal rounded-sm border border-brand-teal-light shadow-xl text-white">
               <span className="text-xs font-mono uppercase tracking-[0.2em] text-brand-gold block mb-2 font-medium">
-                Production Slate & Credits
+                Production Credits
               </span>
               <ul className="space-y-3 pt-2">
                 {project.credits.map((c) => (
@@ -160,29 +144,12 @@ export default function ProjectDetailPage({ params }: ProjectPageProps) {
                 ))}
               </ul>
             </div>
-
-            {project.quote && (
-              <div className="p-6 bg-white border border-brand-teal/15 rounded-sm shadow-sm">
-                <Quote className="w-6 h-6 text-brand-gold mb-3" />
-                <p className="text-xs sm:text-sm text-brand-teal/85 italic leading-relaxed">
-                  &ldquo;{project.quote.text}&rdquo;
-                </p>
-                <div className="mt-4 pt-3 border-t border-brand-teal/10 text-xs">
-                  <span className="text-brand-teal font-medium block">
-                    {project.quote.author}
-                  </span>
-                  <span className="text-brand-teal/70 font-mono text-xs">
-                    {project.quote.role}
-                  </span>
-                </div>
-              </div>
-            )}
           </div>
 
           <div className="lg:col-span-8 space-y-10 text-brand-teal/80 font-light leading-relaxed">
             <div>
               <h2 className="text-2xl sm:text-3xl font-display font-medium text-brand-teal leading-tight mb-4">
-                Synopsis & Context
+                Overview &amp; Context
               </h2>
               <p className="text-base sm:text-lg leading-relaxed max-w-2xl [text-wrap:pretty]">
                 {project.synopsis}
@@ -192,7 +159,7 @@ export default function ProjectDetailPage({ params }: ProjectPageProps) {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8 pt-6 border-t border-brand-teal/15">
               <div className="space-y-3">
                 <span className="text-xs font-mono uppercase tracking-[0.25em] text-[var(--gold-deep)] font-semibold block">
-                  The Creative Challenge
+                  The Challenge
                 </span>
                 <p className="text-sm leading-relaxed">
                   {project.creativeChallenge}
@@ -201,7 +168,7 @@ export default function ProjectDetailPage({ params }: ProjectPageProps) {
 
               <div className="space-y-3">
                 <span className="text-xs font-mono uppercase tracking-[0.25em] text-[var(--gold-deep)] font-semibold block">
-                  Cinematic Direction
+                  Creative Approach
                 </span>
                 <p className="text-sm leading-relaxed">
                   {project.creativeDirection}
@@ -209,10 +176,9 @@ export default function ProjectDetailPage({ params }: ProjectPageProps) {
               </div>
             </div>
 
-            {/* Production Notes Bulleted List */}
             <div className="pt-6 border-t border-brand-teal/15 space-y-4">
               <span className="text-xs font-mono uppercase tracking-[0.25em] text-brand-teal font-semibold block">
-                Technical Production Notes:
+                Production Highlights:
               </span>
               <ul className="space-y-2.5">
                 {project.productionNotes.map((note, idx) => (
@@ -227,13 +193,13 @@ export default function ProjectDetailPage({ params }: ProjectPageProps) {
         </div>
       </section>
 
-      {/* 05: Behind the Frames Gallery */}
+      {/* 05: Stills Gallery */}
       {project.behindTheFrames.length > 0 && (
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <EditorialHeading
-            title="Behind the Frames."
-            serifAccent="The Physical Craft."
-            lead="Location documentation, lighting diagrams, and production moments from principal photography."
+            title="Behind the Scenes."
+            serifAccent="On Location."
+            lead="Moments captured during filming and production."
           />
 
           <div className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -261,7 +227,7 @@ export default function ProjectDetailPage({ params }: ProjectPageProps) {
         </section>
       )}
 
-      {/* 06: Next Project Full-Width Visual Transition */}
+      {/* 06: Next Video Transition */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <Link
           href={`/work/${nextProject.slug}`}
@@ -280,7 +246,7 @@ export default function ProjectDetailPage({ params }: ProjectPageProps) {
           <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
             <div>
               <span className="text-xs font-mono uppercase tracking-[0.25em] text-brand-gold block mb-2 font-medium">
-                Next Production // {nextProject.categoryLabel}
+                Next Feature • {nextProject.categoryLabel}
               </span>
               <h3 className="text-2xl sm:text-4xl font-display font-medium text-white group-hover:text-brand-gold transition-colors">
                 {nextProject.title}
@@ -291,27 +257,27 @@ export default function ProjectDetailPage({ params }: ProjectPageProps) {
             </div>
 
             <div className="flex items-center space-x-2 text-xs font-mono uppercase tracking-widest text-brand-gold">
-              <span>View Case Study</span>
+              <span>Watch Next</span>
               <ArrowRight className="w-4 h-4 group-hover:translate-x-2 transition-transform" />
             </div>
           </div>
         </Link>
       </section>
 
-      {/* 07: Project Contact CTA */}
+      {/* 07: Consultation CTA */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
         <h2 className="text-3xl sm:text-4xl font-display font-medium text-brand-teal">
-          Inspired by this production?
+          Planning a similar video?
         </h2>
         <p className="text-brand-teal/80 max-w-xl mx-auto text-sm sm:text-base font-light">
-          Let&apos;s explore how a similar cinematic approach can amplify your documentary, artist vision, or brand campaign.
+          Book a consultation to discuss your ideas, schedule, and budget before filming begins.
         </p>
         <div className="pt-2 flex items-center justify-center space-x-4">
           <Link
             href="/book"
             className="inline-flex items-center space-x-2 text-[12px] uppercase font-mono tracking-[0.12em] font-medium bg-[var(--gold)] text-[var(--ink)] px-7 py-3.5 rounded-[2px] hover:bg-[var(--gold-light)] transition-all duration-250 ease-out shadow-sm"
           >
-            <span>Start a Project Brief</span>
+            <span>Book a Project Consultation</span>
             <ArrowRight className="w-4 h-4" />
           </Link>
         </div>

@@ -14,18 +14,15 @@ export default function PublicLayout({
     url: "https://boitumelobproductions.com.au",
     logo: "https://boitumelo-b-productions.theluxestudio.in/images/logo.png",
     description:
-      "Australian creative production studio specialising in documentary cinema, music video direction, corporate film, and commercial productions.",
-    email: siteConfig.email,
-    telephone: siteConfig.phone,
+      "Video filming and editing in Northern Adelaide, South Australia, covering businesses, real estate, music videos and events through a clear process.",
     address: {
       "@type": "PostalAddress",
       addressCountry: "AU",
     },
     sameAs: [
       siteConfig.instagram,
-      siteConfig.vimeo,
-      siteConfig.youtube,
-      siteConfig.linkedin,
+      siteConfig.tiktok,
+      siteConfig.facebook,
     ],
   };
 

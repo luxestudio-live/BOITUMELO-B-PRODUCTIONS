@@ -29,7 +29,7 @@ export interface ContactFormData {
   description: string;
   timeline: string;
   budget: string;
-  preferredContact: string;
+  preferredContact?: string;
 }
 
 export interface BookingWizardData {
@@ -46,7 +46,7 @@ export interface BookingWizardData {
   email: string;
   company?: string;
   phone?: string;
-  consultationType: "video" | "email" | "whatsapp";
+  consultationType?: "video" | "email" | "whatsapp";
   selectedDate: string;
   selectedTimeSlot: string;
 }
@@ -66,8 +66,7 @@ export async function submitContactEnquiry(data: ContactFormData): Promise<strin
     description: data.description.trim(),
     message: data.description.trim(),
     timeline: data.timeline,
-    budget: data.budget,
-    preferredContact: data.preferredContact,
+    budget: (data.budget || "").trim(),
     status: "New",
     date: new Date().toLocaleDateString("en-AU", { day: "2-digit", month: "short", year: "numeric" }),
     createdAt: serverTimestamp(),
@@ -85,17 +84,16 @@ export async function submitBookingBrief(data: BookingWizardData): Promise<strin
     service: data.discipline,
     discipline: data.discipline,
     description: data.description.trim(),
-    message: `${data.description.trim()}\n\nCreative Goals: ${data.creativeGoals.trim()}\nAudience: ${data.audience.trim()}\nRequested Consultation: ${data.selectedDate} at ${data.selectedTimeSlot} (${data.consultationType})`,
+    message: `${data.description.trim()}\n\nMain Goal: ${data.creativeGoals.trim()}\nAudience: ${data.audience.trim()}\nRequested Consultation: ${data.selectedDate} at ${data.selectedTimeSlot}`,
     timeline: data.timeline,
     location: data.location.trim(),
-    budget: data.budget,
+    budget: (data.budget || "").trim(),
     status: "New",
     briefDetails: {
       creativeGoals: data.creativeGoals.trim(),
       audience: data.audience.trim(),
       referenceLinks: (data.referenceLinks || "").trim(),
       specialRequirements: (data.specialRequirements || "").trim(),
-      consultationType: data.consultationType,
       selectedDate: data.selectedDate,
       selectedTimeSlot: data.selectedTimeSlot,
     },

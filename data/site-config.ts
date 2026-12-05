@@ -49,25 +49,30 @@ export const siteConfig: SiteConfig = {
     { label: "Home", href: "/" },
     { label: "About", href: "/about" },
     { label: "Services", href: "/services" },
-    { label: "Our Work", href: "/work" },
+    { label: "Journal", href: "/journal" },
     { label: "Testimonials", href: "/testimonials" },
     { label: "Contact", href: "/contact" },
   ],
   servicesNav: [
     {
-      label: "Business Videos",
+      label: "Businesses",
       href: "/services/business-videos",
       desc: "Filming and editing for businesses when creating professional content yourself is difficult.",
     },
     {
-      label: "Real Estate Videos",
+      label: "Real Estate",
       href: "/services/real-estate-videos",
       desc: "Clear, high-quality property video walkthroughs and listing coverage.",
     },
     {
-      label: "Events & Parties",
+      label: "Music Videos",
+      href: "/services/music-videos",
+      desc: "Expressive visual storytelling and performance filming tailored for recording artists.",
+    },
+    {
+      label: "Events",
       href: "/services/events-parties",
-      desc: "Capturing your special events, parties and milestones through a clear filming process.",
+      desc: "Capturing your special events and milestones through a clear filming process.",
     },
   ],
 };

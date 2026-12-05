@@ -7,7 +7,7 @@ import { ArrowUpRight, Quote } from "lucide-react";
 export const metadata = {
   title: "Client Testimonials | Videographer Adelaide",
   description:
-    "Hear from customers who partnered with Boitumelo B Productions for business videos, real estate, parties and events.",
+    "Hear from customers who partnered with Boitumelo B Productions for businesses, real estate, music videos and events.",
 };
 
 export default function TestimonialsPage() {
@@ -102,10 +102,10 @@ export default function TestimonialsPage() {
               <ArrowUpRight className="w-4 h-4" />
             </Link>
             <Link
-              href="/work"
+              href="/journal"
               className="inline-flex items-center space-x-2 text-[12px] uppercase font-mono tracking-[0.12em] text-[var(--white-on-dark)] hover:text-[var(--gold)] px-6 py-3.5 rounded-[2px] border border-[rgba(255,255,255,0.2)] hover:border-[var(--gold)] transition-all duration-250 ease-out"
             >
-              <span>See the Work</span>
+              <span>Read the Journal</span>
             </Link>
           </div>
         </div>

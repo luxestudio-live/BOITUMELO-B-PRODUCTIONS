@@ -4,7 +4,7 @@ import { useState, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { ProjectItem } from "@/data/projects";
-import { ArrowUpRight, Play, Film } from "lucide-react";
+import { ArrowUpRight, Play } from "lucide-react";
 import { getAssetPath } from "@/lib/asset-path";
 
 interface ProjectCardProps {
@@ -15,7 +15,6 @@ interface ProjectCardProps {
 
 export default function ProjectCard({
   project,
-  layoutVariant = "standard",
   priority = false,
 }: ProjectCardProps) {
   const [isHovered, setIsHovered] = useState(false);
@@ -38,9 +37,6 @@ export default function ProjectCard({
     }
   };
 
-  // All project videos are standardised to 16:9 widescreen
-  const aspectClass = "aspect-[16/9]";
-
   return (
     <article
       className="group relative flex flex-col bg-[var(--bg)] border border-[var(--line)] hover:border-[var(--gold)] transition-all duration-250 ease-out rounded-[2px] overflow-hidden shadow-[0_10px_30px_rgba(11,19,32,0.07)]"
@@ -50,18 +46,16 @@ export default function ProjectCard({
       <Link
         href={`/work/${project.slug}`}
         className="block relative overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--gold)]"
-        aria-label={`View film project: ${project.title}`}
+        aria-label={`View video story: ${project.title}`}
       >
-        {/* Physical 35mm Perforation Header Strip */}
         <div className="flex items-center justify-between px-3.5 py-1.5 bg-[var(--ink)] text-xs font-mono text-[var(--white-on-dark)] border-b border-[rgba(255,255,255,0.12)]">
           <span className="text-[var(--gold-light)] font-medium uppercase tracking-wider">
             {project.categoryLabel}
           </span>
-          <span className="text-white/95">{project.aspectRatio}</span>
+          <span className="text-white/90">{project.year}</span>
         </div>
 
-        <div className={`relative w-full ${aspectClass} overflow-hidden bg-[#0B1320]`}>
-          {/* Static High-Res Poster Image */}
+        <div className="relative w-full aspect-[16/9] overflow-hidden bg-[#0B1320]">
           <Image
             src={getAssetPath(project.heroPoster)}
             alt={project.title}
@@ -71,7 +65,6 @@ export default function ProjectCard({
             className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105 opacity-100"
           />
 
-          {/* Video Preview on Hover (Capable devices only) */}
           <video
             ref={videoRef}
             src={getAssetPath(project.videoPreviewUrl)}
@@ -85,29 +78,13 @@ export default function ProjectCard({
             }`}
           />
 
-          {/* Cinematic Vignette */}
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0B1320]/90 via-[#0B1320]/20 to-transparent opacity-80 group-hover:opacity-60 transition-opacity duration-250 ease-out" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0B1320]/80 via-transparent to-transparent opacity-80 group-hover:opacity-60 transition-opacity duration-250 ease-out" />
 
-          {/* Viewfinder Corner Framelines */}
-          <div className="absolute top-2.5 left-2.5 w-3 h-3 border-t border-l border-[var(--gold)]/60 pointer-events-none" />
-          <div className="absolute top-2.5 right-2.5 w-3 h-3 border-t border-r border-[var(--gold)]/60 pointer-events-none" />
-          <div className="absolute bottom-2.5 left-2.5 w-3 h-3 border-b border-l border-[var(--gold)]/60 pointer-events-none" />
-          <div className="absolute bottom-2.5 right-2.5 w-3 h-3 border-b border-r border-[var(--gold)]/60 pointer-events-none" />
-
-          {/* Year Badge */}
-          <div className="absolute top-4 left-4 z-10 flex items-center space-x-2">
-            <span className="px-2.5 py-1 bg-[#0B1320]/80 backdrop-blur-md text-xs font-mono text-[var(--gold-light)] border border-[rgba(255,255,255,0.2)] rounded-[2px] font-medium">
-              {project.year}
-            </span>
-          </div>
-
-          {/* Quick Play Cue */}
           <div className="absolute bottom-4 right-4 z-10 w-9 h-9 rounded-full bg-[#0B1320]/80 backdrop-blur-sm border border-[var(--gold)] text-[var(--gold)] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-250 ease-out transform translate-y-2 group-hover:translate-y-0">
             <Play className="w-3.5 h-3.5 fill-current translate-x-0.5" />
           </div>
         </div>
 
-        {/* Content Metadata Block */}
         <div className="p-5 sm:p-6 flex flex-col justify-between flex-grow">
           <div>
             <div className="flex items-start justify-between gap-4">

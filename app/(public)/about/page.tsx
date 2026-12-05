@@ -30,22 +30,22 @@ export default function AboutPage() {
           </h1>
 
           <p className="text-lg sm:text-xl text-[var(--ink-soft)] font-light leading-relaxed max-w-2xl [text-wrap:pretty]">
-            Filming and video editing across Northern Adelaide for business, real
-            estate, parties and events. Clear expectations before the camera comes
+            Filming and video editing across Northern Adelaide for businesses, real
+            estate, music videos and events. Clear expectations before the camera comes
             out.
           </p>
         </div>
 
         {/* Studio Image Frame */}
-        <div className="mt-12 p-1.5 sm:p-2 rounded-[2px] border border-[var(--line)] shadow-subtle bg-[var(--ink)]">
-          <div className="relative aspect-[16/9] rounded-[2px] overflow-hidden">
+        <div className="mt-12 p-1.5 sm:p-2 rounded-[2px] border border-[var(--line)] shadow-subtle bg-[var(--ink)] max-w-5xl">
+          <div className="relative aspect-[4/3] sm:aspect-[16/10] rounded-[2px] overflow-hidden">
             <Image
-              src="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=2000&q=85"
-              alt="Director framing a cinema shot on location"
+              src={getAssetPath("/images/posters/clapper.jpg")}
+              alt="Boitumelo B. filming on location in Northern Adelaide"
               fill
               priority
-              sizes="100vw"
-              className="object-cover"
+              sizes="(max-width: 1024px) 100vw, 1024px"
+              className="object-cover object-[50%_22%]"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[var(--ink)]/85 via-transparent to-transparent" />
             <div className="absolute bottom-6 left-6 right-6 flex items-center justify-between text-xs font-mono text-[var(--white-on-dark)]">
@@ -177,7 +177,7 @@ export default function AboutPage() {
                   The owner&apos;s interest in video production began around age 12, inspired by a YouTube trend where creators produced full shows using Bratz dolls. That early hands-on experimentation sparked a lasting dedication to visual storytelling, camera angles, pacing, and post-production polish.
                 </p>
                 <p>
-                  Today, that passion translates into practical, dependable videography for Northern Adelaide businesses, property listings, and personal milestones—ensuring clients get great video without the hassle of filming and editing themselves.
+                  Today, that passion translates into practical, dependable videography for Northern Adelaide businesses, real estate listings, music videos, and events—ensuring clients get great video without the hassle of filming and editing themselves.
                 </p>
               </div>
 
@@ -190,10 +190,10 @@ export default function AboutPage() {
                   <ArrowRight className="w-4 h-4" />
                 </Link>
                 <Link
-                  href="/work"
+                  href="/journal"
                   className="inline-flex items-center space-x-2 text-[12px] uppercase font-mono tracking-[0.12em] text-[var(--white-on-dark)] hover:text-[var(--gold)] px-6 py-3.5 rounded-[2px] border border-[rgba(255,255,255,0.2)] hover:border-[var(--gold)] transition-all duration-250 ease-out"
                 >
-                  <span>See the Work</span>
+                  <span>Read the Journal</span>
                   <ArrowUpRight className="w-4 h-4" />
                 </Link>
               </div>

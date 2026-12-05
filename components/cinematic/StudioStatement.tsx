@@ -158,7 +158,7 @@ export default function StudioStatement() {
           <span className="text-[var(--gold-light)]">•</span>
           <span>SOUTH AUSTRALIA</span>
           <span className="text-[var(--gold-light)]">•</span>
-          <span>BUSINESS • REAL ESTATE • EVENTS</span>
+          <span>BUSINESSES • REAL ESTATE • MUSIC VIDEOS • EVENTS</span>
         </div>
       </div>
     </section>

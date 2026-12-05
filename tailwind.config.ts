@@ -62,6 +62,7 @@ const config: Config = {
         serif: ["var(--font-editorial)", "Georgia", "Cambria", "Times New Roman", "serif"],
         sans: ["var(--font-sans)", "Inter", "-apple-system", "BlinkMacSystemFont", "Segoe UI", "sans-serif"],
         display: ["var(--font-display)", "Cinzel", "Copperplate", "Trajan Pro", "Georgia", "serif"],
+        logo: ["var(--font-logo)", "'American Typewriter'", "Arvo", "Rockwell", "Georgia", "serif"],
         mono: ["'JetBrains Mono'", "SFMono-Regular", "Menlo", "Monaco", "Consolas", "monospace"],
         typewriter: ["'American Typewriter'", "Courier New", "Courier", "monospace"],
       },

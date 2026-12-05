@@ -3,14 +3,14 @@ import {
   ArrowRight,
   Briefcase,
   Home as HomeIcon,
-  PartyPopper,
-  Film,
+  Music,
+  Calendar,
 } from "lucide-react";
 
 export default function HomeOrientationAndOptions() {
   const jumpInOptions = [
     {
-      title: "Create better business content",
+      title: "Businesses",
       description:
         "Get help with filming and editing when creating professional business content yourself is difficult.",
       linkText: "Explore Business Videos",
@@ -18,28 +18,28 @@ export default function HomeOrientationAndOptions() {
       icon: Briefcase,
     },
     {
-      title: "Show your property",
+      title: "Real Estate",
       description:
-        "Discuss video for your real estate project and plan what needs to be captured.",
-      linkText: "Explore Real Estate Videos",
+        "Discuss video for your real estate listing or property project and plan what needs to be captured.",
+      linkText: "Explore Real Estate",
       href: "/services/real-estate-videos",
       icon: HomeIcon,
     },
     {
-      title: "Capture your event",
+      title: "Music Videos",
       description:
-        "Plan video coverage for your party or event, then let the filming and editing be handled for you.",
-      linkText: "Explore Events & Parties",
-      href: "/services/events-parties",
-      icon: PartyPopper,
+        "Bring your track to life with expressive performance filming, mood lighting, and rhythmic editing.",
+      linkText: "Explore Music Videos",
+      href: "/services/music-videos",
+      icon: Music,
     },
     {
-      title: "See the work",
+      title: "Events",
       description:
-        "Look through available project examples before deciding what you want for your own video.",
-      linkText: "View the Portfolio",
-      href: "/work",
-      icon: Film,
+        "Plan video coverage for your event or milestone gathering, then let the filming and editing be handled for you.",
+      linkText: "Explore Events",
+      href: "/services/events-parties",
+      icon: Calendar,
     },
   ];
 
@@ -56,7 +56,7 @@ export default function HomeOrientationAndOptions() {
           </h2>
 
           <p className="text-base sm:text-lg text-[var(--ink-soft)] font-light leading-relaxed max-w-2xl mx-auto [text-wrap:pretty]">
-            Video filming and editing in Northern Adelaide for businesses, real estate, parties and events. We establish clear expectations from day one so you get footage you are proud to share.
+            Video filming and editing in Northern Adelaide for businesses, real estate, music videos and events. We establish clear expectations from day one so you get footage you are proud to share.
           </p>
         </div>
 
@@ -72,7 +72,7 @@ export default function HomeOrientationAndOptions() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {jumpInOptions.map((option, idx) => {
+            {jumpInOptions.map((option) => {
               const Icon = option.icon;
               return (
                 <div

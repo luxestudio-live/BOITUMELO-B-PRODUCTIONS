@@ -4,11 +4,9 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import VideoPlayer from "@/components/public/VideoPlayer";
-import ViewfinderHUD from "@/components/cinematic/ViewfinderHUD";
-import EditorialHeading from "@/components/public/EditorialHeading";
 import { ProjectItem } from "@/data/projects";
 import { getProjectBySlug } from "@/lib/firebase-service";
-import { ArrowLeft, ArrowUpRight, Film, MapPin, Calendar, Clock, Award, Loader2, AlertCircle } from "lucide-react";
+import { ArrowLeft, Award, Loader2, AlertCircle } from "lucide-react";
 
 interface DynamicProjectDetailProps {
   slug: string;
@@ -30,12 +28,12 @@ export default function DynamicProjectDetail({ slug }: DynamicProjectDetailProps
           if (item) {
             setProject(item);
           } else {
-            setError("Project not found in production archive.");
+            setError("This video story could not be found.");
           }
         }
-      } catch (err: any) {
+      } catch (err: unknown) {
         if (isMounted) {
-          setError(err?.message || "Failed to load project from database.");
+          setError(err instanceof Error ? err.message : "Failed to load content.");
         }
       } finally {
         if (isMounted) {
@@ -58,11 +56,8 @@ export default function DynamicProjectDetail({ slug }: DynamicProjectDetailProps
         </div>
         <div className="space-y-2">
           <h2 className="text-xl font-display font-medium text-brand-teal">
-            Retrieving Live Production Archive
+            Loading Story...
           </h2>
-          <p className="text-xs font-mono text-brand-teal/70 uppercase tracking-widest">
-            SLUG: {slug} &bull; DCI REEL SYNC
-          </p>
         </div>
       </div>
     );
@@ -76,19 +71,19 @@ export default function DynamicProjectDetail({ slug }: DynamicProjectDetailProps
         </div>
         <div className="space-y-2">
           <h2 className="text-2xl font-display font-medium text-brand-teal">
-            Production Record Unavailable
+            Content Unavailable
           </h2>
           <p className="text-sm text-brand-teal/80 font-light max-w-md mx-auto">
-            {error || "The project you requested does not exist in the live catalogue."}
+            {error || "The requested page could not be found."}
           </p>
         </div>
         <div className="pt-4">
           <Link
-            href="/work"
+            href="/journal"
             className="inline-flex items-center space-x-2 text-xs uppercase font-mono tracking-wider bg-brand-gold text-brand-black px-6 py-3 rounded-sm hover:bg-brand-gold-light transition-all font-semibold"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
-            <span>Return to Portfolio Grid</span>
+            <span>Return to Journal</span>
           </Link>
         </div>
       </div>
@@ -97,15 +92,14 @@ export default function DynamicProjectDetail({ slug }: DynamicProjectDetailProps
 
   return (
     <article className="pt-28 pb-24 space-y-20 sm:space-y-32">
-      {/* 01: Back Nav & Opening Title Area */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="mb-8">
           <Link
-            href="/work"
+            href="/journal"
             className="inline-flex items-center space-x-2 text-xs uppercase font-mono tracking-[0.2em] text-brand-teal/70 hover:text-brand-gold transition-colors py-1"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
-            <span>Back to All Projects</span>
+            <span>Back to Journal</span>
           </Link>
         </div>
 
@@ -135,24 +129,22 @@ export default function DynamicProjectDetail({ slug }: DynamicProjectDetailProps
         </div>
       </section>
 
-      {/* 02: Cinematic Hero Video Player Showcase */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <VideoPlayer
           src={project.fullVideoUrl || project.videoPreviewUrl}
           poster={project.heroPoster}
           title={project.title}
-          aspectRatio="aspect-[2.39/1]"
+          aspectRatio="aspect-[16/9]"
           autoPlay={false}
           loop={true}
         />
       </section>
 
-      {/* 03: Logline & Project Metadata Slate */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 pb-16 border-b border-brand-teal/15">
           <div className="lg:col-span-8 space-y-6">
             <h2 className="text-xs font-mono uppercase tracking-[0.2em] text-brand-gold font-medium">
-              Logline & Narrative Concept
+              Overview
             </h2>
             <blockquote className="text-2xl sm:text-3xl font-display font-medium text-brand-teal leading-snug">
               &ldquo;{project.logline}&rdquo;
@@ -164,25 +156,17 @@ export default function DynamicProjectDetail({ slug }: DynamicProjectDetailProps
 
           <div className="lg:col-span-4 bg-[#F8F9FA] p-6 sm:p-8 rounded-sm border border-brand-teal/15 space-y-6">
             <h3 className="text-xs font-mono uppercase tracking-[0.2em] text-brand-gold border-b border-brand-teal/15 pb-3">
-              Production Registry
+              Project Summary
             </h3>
 
             <dl className="divide-y divide-brand-teal/10 text-xs font-mono">
               <div className="py-2.5 flex items-center justify-between">
-                <dt className="text-brand-teal/60">Client / Label</dt>
-                <dd className="text-brand-teal font-medium">{project.client}</dd>
+                <dt className="text-brand-teal/60">Category</dt>
+                <dd className="text-brand-teal font-medium">{project.categoryLabel}</dd>
               </div>
               <div className="py-2.5 flex items-center justify-between">
                 <dt className="text-brand-teal/60">Location</dt>
                 <dd className="text-brand-teal font-medium">{project.location}</dd>
-              </div>
-              <div className="py-2.5 flex items-center justify-between">
-                <dt className="text-brand-teal/60">Format</dt>
-                <dd className="text-brand-teal font-medium">{project.cameraFormat}</dd>
-              </div>
-              <div className="py-2.5 flex items-center justify-between">
-                <dt className="text-brand-teal/60">Aspect Ratio</dt>
-                <dd className="text-brand-teal font-medium">{project.aspectRatio}</dd>
               </div>
               <div className="py-2.5 flex items-center justify-between">
                 <dt className="text-brand-teal/60">Runtime</dt>
@@ -193,11 +177,10 @@ export default function DynamicProjectDetail({ slug }: DynamicProjectDetailProps
         </div>
       </section>
 
-      {/* 04: Production Stills Archive */}
       {project.behindTheFrames && project.behindTheFrames.length > 0 && (
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
           <h2 className="text-xs font-mono uppercase tracking-[0.2em] text-brand-gold">
-            Selected Frame Grabs
+            Behind the Scenes
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {project.behindTheFrames.map((frame, idx) => (
@@ -215,14 +198,13 @@ export default function DynamicProjectDetail({ slug }: DynamicProjectDetailProps
         </section>
       )}
 
-      {/* 05: Bottom Navigation CTA */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center pt-8 border-t border-brand-teal/15">
         <Link
-          href="/work"
+          href="/journal"
           className="inline-flex items-center space-x-2 text-xs uppercase font-mono tracking-wider bg-brand-gold text-brand-black px-6 py-3 rounded-sm hover:bg-brand-gold-light transition-all font-semibold shadow-sm"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
-          <span>Explore All Video Productions</span>
+          <span>Explore Journal &amp; Stories</span>
         </Link>
       </section>
     </article>

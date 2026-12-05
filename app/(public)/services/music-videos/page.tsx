@@ -2,12 +2,12 @@ import { servicesData } from "@/data/services";
 import ServiceDetailView from "@/components/public/ServiceDetailView";
 
 export const metadata = {
-  title: "Event Videographer Adelaide | Party Video Services",
+  title: "Music Video Production Adelaide | Boitumelo B Productions",
   description:
-    "Looking for event videography in Adelaide? Plan your project, capture your event and receive an edited video through a clear filming process.",
+    "Looking for a music video videographer in Adelaide? Collaborate on concept, location filming, and rhythmic editing through a clear process.",
 };
 
 export default function MusicVideosPage() {
-  const service = servicesData["events-parties"];
-  return <ServiceDetailView service={service} aestheticVariant="events" />;
+  const service = servicesData["music-videos"];
+  return <ServiceDetailView service={service} aestheticVariant="music" />;
 }

@@ -5,7 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { siteConfig } from "@/data/site-config";
-import { X, ArrowRight, Instagram, Video, Mail, Phone } from "lucide-react";
+import { X, ArrowRight } from "lucide-react";
 import { getAssetPath } from "@/lib/asset-path";
 
 interface MobileNavProps {
@@ -52,24 +52,16 @@ export default function MobileNav({ isOpen, onClose }: MobileNavProps) {
         <Link
           href="/"
           onClick={onClose}
-          className="flex items-center space-x-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--gold)] rounded-[2px]"
+          className="flex items-center focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--gold)] rounded-[2px]"
           aria-label="BOITUMELO B PRODUCTIONS Home"
         >
           <Image
-            src={getAssetPath("/images/logo-mark.png")}
-            alt="Boitumelo B Emblem"
-            width={70}
-            height={30}
-            className="h-7 w-auto object-contain"
+            src={getAssetPath("/images/logo.png")}
+            alt="BOITUMELO B PRODUCTIONS"
+            width={185}
+            height={40}
+            className="h-8 w-auto object-contain"
           />
-          <div className="flex flex-col border-l border-[var(--line)] pl-2.5 py-0.5">
-            <span className="font-display font-bold tracking-[0.16em] text-sm text-[var(--ink)] leading-tight">
-              BOITUMELO B
-            </span>
-            <span className="text-[11px] uppercase tracking-[0.18em] text-[var(--gold-deep)] font-medium leading-tight">
-              Productions
-            </span>
-          </div>
         </Link>
         <button
           ref={closeButtonRef}
@@ -121,26 +113,13 @@ export default function MobileNav({ isOpen, onClose }: MobileNavProps) {
       </nav>
 
       {/* Footer Info inside Overlay */}
-      <div className="border-t border-[var(--line)] pt-6 space-y-3">
+      <div className="border-t border-[var(--line)] pt-6 space-y-2">
         <p className="text-xs uppercase tracking-[0.2em] text-[var(--ink-soft)]">
-          Australia • Cinematic Production Studio
+          Northern Adelaide • South Australia
         </p>
-        <div className="flex items-center space-x-6 text-sm text-[var(--ink-soft)]">
-          <a
-            href={`mailto:${siteConfig.email}`}
-            className="flex items-center space-x-1.5 hover:text-[var(--gold)] transition-colors duration-250 ease-out"
-          >
-            <Mail className="w-4 h-4 text-[var(--gold)]" />
-            <span className="text-xs font-mono">{siteConfig.email}</span>
-          </a>
-          <a
-            href={`tel:${siteConfig.phone.replace(/[^0-9+]/g, "")}`}
-            className="hidden sm:flex items-center space-x-1.5 hover:text-[var(--gold)] transition-colors duration-250 ease-out"
-          >
-            <Phone className="w-4 h-4 text-[var(--gold)]" />
-            <span className="text-xs font-mono">{siteConfig.phone}</span>
-          </a>
-        </div>
+        <p className="text-xs text-[var(--ink-soft)] font-light">
+          Businesses, Real Estate, Music Videos &amp; Events
+        </p>
       </div>
     </div>
   );

@@ -182,14 +182,14 @@ export default function ServiceDetailView({
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pb-6 border-b border-[var(--line)]">
             <div>
               <h2 className="text-3xl font-display font-medium text-[var(--ink)]">
-                Related Work
+                Featured Examples
               </h2>
             </div>
             <Link
-              href="/work"
+              href="/journal"
               className="inline-flex items-center space-x-2 text-xs uppercase font-mono tracking-[0.12em] font-medium text-[var(--gold-deep)] hover:text-[var(--gold)]"
             >
-              <span>See Full Portfolio</span>
+              <span>Read the Journal</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
@@ -248,10 +248,10 @@ export default function ServiceDetailView({
               <ArrowUpRight className="w-4 h-4" />
             </Link>
             <Link
-              href="/work"
+              href="/journal"
               className="inline-flex items-center space-x-2 text-[12px] uppercase font-mono tracking-[0.12em] text-[var(--white-on-dark)] hover:text-[var(--gold)] px-6 py-3.5 rounded-[2px] border border-[rgba(255,255,255,0.2)] hover:border-[var(--gold)] transition-all duration-250 ease-out"
             >
-              <span>View All Work</span>
+              <span>Read the Journal</span>
             </Link>
           </div>
         </div>

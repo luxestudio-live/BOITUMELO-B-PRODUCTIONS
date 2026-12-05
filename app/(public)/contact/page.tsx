@@ -1,15 +1,8 @@
 import Link from "next/link";
 import ContactForm from "@/components/public/ContactForm";
-import { siteConfig } from "@/data/site-config";
 import {
-  Mail,
-  Phone,
-  MessageSquare,
   MapPin,
-  Clock,
   ArrowUpRight,
-  ShieldCheck,
-  Sparkles,
   Calendar,
   FileText,
 } from "lucide-react";
@@ -37,7 +30,7 @@ export default function ContactPage() {
         </div>
       </section>
 
-      {/* 02: Key Questions: What happens when I contact you? / What should I bring? / Where do you work? */}
+      {/* 02: Key Questions */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
           <div className="p-6 bg-[var(--bg-soft)] border border-[var(--line)] rounded-[2px] space-y-3">
@@ -85,7 +78,7 @@ export default function ContactPage() {
         </div>
       </section>
 
-      {/* 03: Contact Form & Direct Channels */}
+      {/* 03: Contact Form & Consultation Info */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           {/* Main Form Block */}
@@ -95,14 +88,14 @@ export default function ContactPage() {
                 Send a Message or Project Details
               </h2>
               <p className="text-xs text-[var(--ink-soft)] mt-1 font-light">
-                Tell us about your project, timeline and what you want to achieve.
+                Tell us about your project, timeline, budget and what you want to achieve.
               </p>
             </div>
 
             <ContactForm />
           </div>
 
-          {/* Right Direct Info Column */}
+          {/* Right Info Column (Direct Channels hidden for now) */}
           <div className="lg:col-span-5 space-y-8">
             {/* Ready to talk? Consultation Card */}
             <div className="p-8 bg-[var(--ink)] text-white rounded-[2px] border border-white/15 space-y-4 shadow-subtle">
@@ -121,61 +114,6 @@ export default function ContactPage() {
                   <span>Book a Project Consultation</span>
                   <ArrowUpRight className="w-4 h-4" />
                 </Link>
-              </div>
-            </div>
-
-            {/* Direct Channels Card */}
-            <div className="p-8 bg-[var(--bg)] border border-[var(--line)] rounded-[2px] space-y-6 shadow-subtle">
-              <span className="text-xs font-mono uppercase tracking-[0.15em] text-[var(--gold-deep)] font-medium block">
-                Direct Channels
-              </span>
-
-              <div className="space-y-4">
-                <a
-                  href={`mailto:${siteConfig.email}`}
-                  className="flex items-start space-x-3.5 group text-sm text-[var(--ink-soft)] hover:text-[var(--gold-deep)] transition-colors duration-250 ease-out"
-                >
-                  <Mail className="w-5 h-5 text-[var(--gold)] shrink-0 mt-0.5 group-hover:scale-110 transition-transform" />
-                  <div>
-                    <span className="block text-xs font-mono text-[var(--ink-soft)] uppercase">
-                      Email
-                    </span>
-                    <span className="font-mono text-[var(--ink)] group-hover:text-[var(--gold-deep)] font-medium">
-                      {siteConfig.email}
-                    </span>
-                  </div>
-                </a>
-
-                <a
-                  href={`tel:${siteConfig.phone.replace(/[^0-9+]/g, "")}`}
-                  className="flex items-start space-x-3.5 group text-sm text-[var(--ink-soft)] hover:text-[var(--gold-deep)] transition-colors duration-250 ease-out"
-                >
-                  <Phone className="w-5 h-5 text-[var(--gold)] shrink-0 mt-0.5 group-hover:scale-110 transition-transform" />
-                  <div>
-                    <span className="block text-xs font-mono text-[var(--ink-soft)] uppercase">
-                      Telephone
-                    </span>
-                    <span className="font-mono text-[var(--ink)] group-hover:text-[var(--gold-deep)] font-medium">
-                      {siteConfig.phone}
-                    </span>
-                  </div>
-                </a>
-
-                {/* WhatsApp Button */}
-                <div className="pt-2">
-                  <a
-                    href={`https://wa.me/${siteConfig.whatsapp}`}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="w-full flex items-center justify-between p-3.5 bg-[var(--ink)] text-[var(--white-on-dark)] hover:bg-[var(--gold)] hover:text-[var(--ink)] rounded-[2px] text-[11px] font-mono uppercase tracking-[0.12em] transition-all duration-250 ease-out shadow-sm"
-                  >
-                    <span className="flex items-center space-x-2">
-                      <MessageSquare className="w-4 h-4 text-[var(--gold)]" />
-                      <span>WhatsApp Direct Message</span>
-                    </span>
-                    <ArrowUpRight className="w-3.5 h-3.5" />
-                  </a>
-                </div>
               </div>
             </div>
 

@@ -17,7 +17,7 @@ import {
 export const metadata = {
   title: "Video Services Adelaide | Filming & Editing",
   description:
-    "Get filming and video editing in Northern Adelaide for business, real estate, parties and events. Start with a clear project brief and plan.",
+    "Get filming and video editing in Northern Adelaide for businesses, real estate, music videos and events. Start with a clear project brief and plan.",
 };
 
 export default function ServicesPage() {
@@ -69,14 +69,14 @@ export default function ServicesPage() {
         <div className="mt-8 p-6 sm:p-8 bg-[var(--bg-soft)] border border-[var(--line)] rounded-[2px] max-w-4xl">
           <p className="text-sm sm:text-base text-[var(--ink)] font-normal leading-relaxed">
             Video Services covers filming and editing for businesses, real estate,
-            parties and events. The process starts with a booking and project brief,
+            music videos and events. The process starts with a booking and project brief,
             followed by pre-production, filming, editing and at least one revision
             before the finished video is delivered.
           </p>
         </div>
       </section>
 
-      {/* 02: What video services do you offer? (3 Category Cards) */}
+      {/* 02: What video services do you offer? (4 Category Cards) */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         <div className="border-b border-[var(--line)] pb-6 flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div>
@@ -85,12 +85,12 @@ export default function ServicesPage() {
             </h2>
           </div>
           <p className="text-sm text-[var(--ink-soft)] max-w-md font-light">
-            Video services cover filming and editing for different types of projects,
-            specifically business-related video work, real estate, parties and events.
+            Video services cover filming and editing across four core areas:
+            businesses, real estate, music videos and events.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {servicesList.map((service, index) => (
             <article
               key={service.slug}

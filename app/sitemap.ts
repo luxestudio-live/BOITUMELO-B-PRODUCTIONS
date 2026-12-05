@@ -1,5 +1,5 @@
 import { MetadataRoute } from "next";
-import { sampleProjects } from "@/data/projects";
+import { journalPosts } from "@/data/journal";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://boitumelobproductions.com.au";
@@ -24,31 +24,31 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
     {
-      url: `${baseUrl}/services/documentary-film`,
+      url: `${baseUrl}/services/business-videos`,
       lastModified: new Date(),
       changeFrequency: "monthly",
-      priority: 0.8,
+      priority: 0.85,
+    },
+    {
+      url: `${baseUrl}/services/real-estate-videos`,
+      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 0.85,
     },
     {
       url: `${baseUrl}/services/music-videos`,
       lastModified: new Date(),
       changeFrequency: "monthly",
-      priority: 0.8,
+      priority: 0.85,
     },
     {
-      url: `${baseUrl}/services/corporate-video`,
+      url: `${baseUrl}/services/events-parties`,
       lastModified: new Date(),
       changeFrequency: "monthly",
-      priority: 0.8,
+      priority: 0.85,
     },
     {
-      url: `${baseUrl}/services/brand-commercials`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/work`,
+      url: `${baseUrl}/journal`,
       lastModified: new Date(),
       changeFrequency: "weekly",
       priority: 0.9,
@@ -73,13 +73,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ];
 
-  const projectRoutes: MetadataRoute.Sitemap = sampleProjects.map((project) => ({
-    url: `${baseUrl}/work/${project.slug}`,
+  const journalRoutes: MetadataRoute.Sitemap = journalPosts.map((post) => ({
+    url: `${baseUrl}/journal/${post.slug}`,
     lastModified: new Date(),
     changeFrequency: "monthly",
     priority: 0.75,
   }));
 
-  return [...staticRoutes, ...projectRoutes];
+  return [...staticRoutes, ...journalRoutes];
 }
-

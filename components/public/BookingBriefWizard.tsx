@@ -7,18 +7,15 @@ import {
   ArrowRight,
   ArrowLeft,
   Calendar as CalendarIcon,
-  Clock,
-  Sparkles,
-  Film,
   Briefcase,
+  Home as HomeIcon,
+  Music,
   Layers,
-  HelpCircle,
   AlertCircle,
   Send,
   Loader2,
   Copy,
   Check,
-  Clapperboard,
 } from "lucide-react";
 import CustomSelect, { SelectOption } from "./CustomSelect";
 import { submitBookingBrief } from "@/lib/firebase-service";
@@ -30,15 +27,8 @@ const WIZARD_TIMELINE_OPTIONS: SelectOption[] = [
   { value: "6+ months", label: "Flexible / Later this year" },
 ];
 
-const WIZARD_BUDGET_OPTIONS: SelectOption[] = [
-  { value: "$15,000 – $25,000 AUD", label: "$15,000 – $25,000 AUD", sublabel: "Focused Boutique Shoot" },
-  { value: "$25,000 – $50,000 AUD", label: "$25,000 – $50,000 AUD", sublabel: "Standard Cinema Package" },
-  { value: "$50,000 – $100,000 AUD", label: "$50,000 – $100,000 AUD", sublabel: "Multi-Day Full Scale Production" },
-  { value: "$100,000+ AUD", label: "$100,000+ AUD", sublabel: "Flagship Commercial or Festival Master" },
-];
-
 interface WizardState {
-  // Step 1: Discipline
+  // Step 1: Project Type
   discipline: string;
   // Step 2: Story
   description: string;
@@ -55,29 +45,27 @@ interface WizardState {
   email: string;
   company: string;
   phone: string;
-  // Step 5: Consultation
-  consultationType: "video" | "email" | "whatsapp";
+  // Step 5: Consultation Date & Time
   selectedDate: string;
   selectedTimeSlot: string;
 }
 
 const initialWizardState: WizardState = {
-  discipline: "Business Videos",
+  discipline: "Businesses",
   description: "",
   creativeGoals: "",
   audience: "",
   referenceLinks: "",
   timeline: "1-4 weeks",
   location: "Northern Adelaide, SA",
-  budget: "$15,000 – $25,000 AUD",
+  budget: "",
   specialRequirements: "",
   name: "",
   email: "",
   company: "",
   phone: "",
-  consultationType: "video",
   selectedDate: "2026-11-16",
-  selectedTimeSlot: "11:00 AM ACDT",
+  selectedTimeSlot: "10:00 AM ACDT",
 };
 
 export default function BookingBriefWizard() {
@@ -90,27 +78,26 @@ export default function BookingBriefWizard() {
   const [hasCopied, setHasCopied] = useState(false);
   const [referenceId, setReferenceId] = useState("");
 
-  const handleCopySlate = () => {
-    const refNum = referenceId || "#BB-BRIEF-2026-X9";
-    const slateText = `========================================================
-BOITUMELO B PRODUCTIONS — PRODUCTION BRIEF SLATE
+  const handleCopySummary = () => {
+    const refNum = referenceId || "#BB-BRIEF-2026";
+    const summaryText = `========================================================
+BOITUMELO B PRODUCTIONS — CONSULTATION BRIEF SUMMARY
 ========================================================
 REFERENCE NO  : ${refNum}
 DATE & TIME   : ${formData.selectedDate} at ${formData.selectedTimeSlot}
-DISCIPLINE    : ${formData.discipline}
-COLLABORATOR  : ${formData.name}${formData.company ? ` (${formData.company})` : ""}
+PROJECT TYPE  : ${formData.discipline}
+NAME          : ${formData.name}${formData.company ? ` (${formData.company})` : ""}
 CONTACT EMAIL : ${formData.email}
 LOCATION      : ${formData.location}
 TIMELINE      : ${formData.timeline}
-BUDGET TIER   : ${formData.budget}
-STORY CONCEPT : ${formData.description}
+BUDGET        : ${formData.budget || "To be discussed"}
+PROJECT BRIEF : ${formData.description}
 ========================================================
-STATUS        : Slated for Creative Director Review
-STUDIO        : Melbourne & Sydney • Australia
+REGION        : Northern Adelaide, South Australia
 ========================================================`;
 
     if (navigator?.clipboard) {
-      navigator.clipboard.writeText(slateText).then(() => {
+      navigator.clipboard.writeText(summaryText).then(() => {
         setHasCopied(true);
         setTimeout(() => setHasCopied(false), 3000);
       }).catch(() => {});
@@ -122,19 +109,19 @@ STUDIO        : Melbourne & Sydney • Australia
   const validateStep = (step: number) => {
     const errs: Record<string, string> = {};
     if (step === 1) {
-      if (!formData.discipline) errs.discipline = "Please select a production discipline to continue.";
+      if (!formData.discipline) errs.discipline = "Please select a project type to continue.";
     }
     if (step === 2) {
       if (!formData.description.trim()) {
-        errs.description = "Please provide a brief outline of your story, concept, or project goals.";
+        errs.description = "Please provide a brief outline of your video concept or project goals.";
       }
     }
     if (step === 4) {
       if (!formData.name.trim()) errs.name = "Please enter your full name.";
       if (!formData.email.trim()) {
-        errs.email = "Please enter your email address so our producers can reach you.";
+        errs.email = "Please enter your email address so we can follow up.";
       } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
-        errs.email = "Please enter a valid email address (e.g. name@organisation.com.au).";
+        errs.email = "Please enter a valid email address (e.g. name@example.com.au).";
       }
     }
     setErrors(errs);
@@ -166,7 +153,7 @@ STUDIO        : Melbourne & Sydney • Australia
         window.scrollTo({ top: 180, behavior: "smooth" });
       } catch {
         setSubmissionError(
-          "We couldn't submit your booking brief just now. Your information is still saved in this wizard. Please check your connection and try again."
+          "We couldn't submit your booking brief just now. Your information is still saved in this form. Please check your connection and try again."
         );
       } finally {
         setIsSubmitting(false);
@@ -183,104 +170,71 @@ STUDIO        : Melbourne & Sydney • Australia
 
         <div className="space-y-3">
           <span className="text-xs font-mono uppercase tracking-[0.25em] text-brand-gold">
-            Production Brief Recorded
+            Project Brief Recorded
           </span>
           <h2 className="text-3xl sm:text-4xl font-display font-medium text-brand-teal">
-            Brief Received. Discovery Consultation Slated.
+            Brief Received. Consultation Requested.
           </h2>
           <p className="text-sm sm:text-base text-brand-teal/80 max-w-lg mx-auto font-light leading-relaxed">
-            Thank you, <strong className="text-[var(--ink)] font-semibold">{formData.name}</strong>. Your project brief for <strong className="text-[var(--ink)] font-semibold">{formData.discipline}</strong> has been logged with our Northern Adelaide video operator. We will review your materials and confirm your session within 24 business hours.
+            Thank you, <strong className="text-[var(--ink)] font-semibold">{formData.name}</strong>. Your project brief for <strong className="text-[var(--ink)] font-semibold">{formData.discipline}</strong> has been received. We will review your details and confirm your consultation within 24 business hours.
           </p>
         </div>
 
-        {/* Authentic 35mm Production Clapperboard Slate */}
-        <div className="bg-brand-teal border-2 border-brand-gold rounded-sm overflow-hidden text-left max-w-xl mx-auto shadow-2xl text-white">
-          {/* Top Diagonal Clapper Arm */}
-          <div className="h-8 bg-brand-teal border-b-2 border-brand-gold/60 flex items-stretch overflow-hidden">
-            {[...Array(12)].map((_, i) => (
-              <div
-                key={i}
-                className={`flex-1 transform -skew-x-12 ${
-                  i % 2 === 0 ? "bg-brand-gold" : "bg-brand-teal"
-                }`}
-              />
-            ))}
+        {/* Clean Consultation Summary Card */}
+        <div className="bg-brand-teal border border-brand-gold/60 rounded-sm overflow-hidden text-left max-w-xl mx-auto shadow-xl text-white">
+          <div className="px-6 py-3.5 bg-brand-teal-deep border-b border-brand-gold/30 flex items-center justify-between font-mono text-xs">
+            <span className="uppercase tracking-wider text-slate-300">Reference Number</span>
+            <span className="font-semibold text-brand-gold">{referenceId || "#BB-2026"}</span>
           </div>
 
-          {/* Slate Telemetry Header */}
-          <div className="grid grid-cols-4 border-b border-brand-gold/30 bg-brand-teal-deep text-center font-mono text-[11px] py-2 text-slate-300 divide-x divide-brand-gold/30">
-            <div>
-              <span className="block text-[11px] uppercase tracking-wider text-slate-300/80">PROD NO.</span>
-              <span className="font-semibold text-brand-gold">{referenceId || "#BB-2026-X9"}</span>
-            </div>
-            <div>
-              <span className="block text-[11px] uppercase tracking-wider text-slate-300/80">SCENE</span>
-              <span className="font-semibold text-white">BRIEF</span>
-            </div>
-            <div>
-              <span className="block text-[11px] uppercase tracking-wider text-slate-300/80">TAKE</span>
-              <span className="font-semibold text-white">01</span>
-            </div>
-            <div>
-              <span className="block text-[11px] uppercase tracking-wider text-slate-300/80">SOUND</span>
-              <span className="font-semibold text-brand-gold">SYNC</span>
-            </div>
-          </div>
-
-          {/* Slate Body Fields */}
           <div className="p-6 space-y-3 font-mono text-xs bg-brand-teal divide-y divide-white/10">
             <div className="flex justify-between items-baseline pt-1">
-              <span className="text-slate-300 uppercase tracking-wider text-[11px]">PRODUCTION:</span>
+              <span className="text-slate-300 uppercase tracking-wider text-[11px]">Project Type:</span>
               <span className="text-white font-medium text-right">{formData.discipline}</span>
             </div>
             <div className="flex justify-between items-baseline pt-2">
-              <span className="text-slate-300 uppercase tracking-wider text-[11px]">COLLABORATOR:</span>
+              <span className="text-slate-300 uppercase tracking-wider text-[11px]">Name:</span>
               <span className="text-white font-medium text-right">
                 {formData.name} {formData.company ? `• ${formData.company}` : ""}
               </span>
             </div>
             <div className="flex justify-between items-baseline pt-2">
-              <span className="text-slate-300 uppercase tracking-wider text-[11px]">DISCOVERY SESSION:</span>
+              <span className="text-slate-300 uppercase tracking-wider text-[11px]">Requested Session:</span>
               <span className="text-brand-gold font-semibold text-right">
                 {formData.selectedDate} at {formData.selectedTimeSlot}
               </span>
             </div>
             <div className="flex justify-between items-baseline pt-2">
-              <span className="text-slate-300 uppercase tracking-wider text-[11px]">LOCATION / BASE:</span>
+              <span className="text-slate-300 uppercase tracking-wider text-[11px]">Location:</span>
               <span className="text-white/90 text-right">{formData.location}</span>
             </div>
             <div className="flex justify-between items-baseline pt-2">
-              <span className="text-slate-300 uppercase tracking-wider text-[11px]">BUDGET TIER:</span>
-              <span className="text-white/90 text-right">{formData.budget}</span>
-            </div>
-            <div className="flex justify-between items-baseline pt-2">
-              <span className="text-slate-300 uppercase tracking-wider text-[11px]">STATUS:</span>
-              <span className="text-brand-gold font-bold text-right tracking-wider uppercase">SLATED FOR REVIEW</span>
+              <span className="text-slate-300 uppercase tracking-wider text-[11px]">Budget:</span>
+              <span className="text-white/90 text-right">{formData.budget || "To be discussed"}</span>
             </div>
           </div>
 
-          {/* Action Ribbon inside Slate */}
           <div className="p-3 bg-brand-teal-deep border-t border-brand-gold/30 flex items-center justify-between text-xs font-mono">
-            <span className="text-[11px] text-slate-300">Save this slate to your records:</span>
+            <span className="text-[11px] text-slate-300">Keep a copy for your records:</span>
             <button
               type="button"
-              onClick={handleCopySlate}
+              onClick={handleCopySummary}
               className={`inline-flex items-center space-x-1.5 px-3 py-1.5 rounded text-xs uppercase tracking-wider font-semibold transition-all ${
                 hasCopied
                   ? "bg-brand-gold text-brand-black font-semibold"
                   : "bg-brand-teal text-brand-gold hover:bg-brand-gold hover:text-brand-black border border-brand-gold/40"
               }`}
-              aria-label="Copy production brief slate to clipboard"
+              aria-label="Copy consultation summary to clipboard"
             >
               {hasCopied ? (
                 <>
                   <Check className="w-3.5 h-3.5 stroke-[2.5]" />
-                  <span>Slate Copied!</span>
+                  <span>Copied!</span>
                 </>
               ) : (
                 <>
                   <Copy className="w-3.5 h-3.5" />
-                  <span>Copy Slate Summary</span>
+                  <span>Copy Summary</span>
                 </>
               )}
             </button>
@@ -288,15 +242,15 @@ STUDIO        : Melbourne & Sydney • Australia
         </div>
 
         <p className="text-xs text-brand-teal/70 max-w-md mx-auto">
-          *Creative discovery calls are complementary and obligation-free. Our production coordinator will email your calendar invite and video link directly.
+          *Initial consultations are obligation-free. We will follow up by email to confirm your session.
         </p>
 
         <div className="pt-4 flex flex-wrap items-center justify-center gap-4">
           <Link
-            href="/work"
+            href="/journal"
             className="inline-flex items-center space-x-2 text-xs uppercase tracking-[0.2em] font-semibold bg-brand-gold text-brand-black px-6 py-3.5 rounded-sm hover:bg-brand-gold-light transition-all shadow-md"
           >
-            <span>Return to Portfolio</span>
+            <span>Read the Journal</span>
             <ArrowRight className="w-4 h-4" />
           </Link>
           <button
@@ -324,11 +278,11 @@ STUDIO        : Melbourne & Sydney • Australia
             Step 0{currentStep} of 0{totalSteps}
           </span>
           <span>
-            {currentStep === 1 && "Discipline"}
-            {currentStep === 2 && "Creative Narrative"}
-            {currentStep === 3 && "Logistics & Scope"}
-            {currentStep === 4 && "Contact Details"}
-            {currentStep === 5 && "Consultation Booking"}
+            {currentStep === 1 && "Project Type"}
+            {currentStep === 2 && "Project Overview"}
+            {currentStep === 3 && "Timeline, Location & Budget"}
+            {currentStep === 4 && "Your Details"}
+            {currentStep === 5 && "Consultation Time"}
           </span>
         </div>
         {/* Progress Bar Track */}
@@ -342,38 +296,43 @@ STUDIO        : Melbourne & Sydney • Australia
 
       {/* Main Form Step Card */}
       <div className="bg-white border border-brand-teal/20 p-4 sm:p-8 md:p-12 rounded-sm shadow-xl relative">
-        {/* STEP 1: What are we creating? */}
+        {/* STEP 1: Project Type */}
         {currentStep === 1 && (
           <div className="space-y-8 animate-fade-in">
             <div>
               <h2 className="text-2xl sm:text-3xl font-display font-medium text-brand-teal">
-                What are we creating together?
+                What type of video do you need?
               </h2>
               <p className="text-sm text-brand-teal/70 mt-2 font-light">
-                Select the primary production discipline that best matches your project&apos;s ambition.
+                Choose the category that best describes your video project.
               </p>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {[
                 {
-                  id: "Business Videos",
+                  id: "Businesses",
                   desc: "Promotional videos, social media content, team overviews, or customer stories.",
                   icon: Briefcase,
                 },
                 {
-                  id: "Real Estate Videos",
-                  desc: "Property walkthroughs, listing videos, architectural features, and agency reels.",
-                  icon: Sparkles,
+                  id: "Real Estate",
+                  desc: "Property walkthroughs, listing videos, interior highlights, and agency reels.",
+                  icon: HomeIcon,
                 },
                 {
-                  id: "Events & Parties",
-                  desc: "Milestone birthdays, private functions, corporate events, and celebrations.",
-                  icon: Clapperboard,
+                  id: "Music Videos",
+                  desc: "Performance filming, location visuals, and rhythmic editing for your track.",
+                  icon: Music,
                 },
                 {
-                  id: "Custom Video / Other",
-                  desc: "Specific filming, bespoke editing, or projects requiring dedicated consultation.",
+                  id: "Events",
+                  desc: "Milestone celebrations, corporate functions, speeches, and community gatherings.",
+                  icon: CalendarIcon,
+                },
+                {
+                  id: "Other / Custom Video",
+                  desc: "Specific filming, bespoke editing, or unique projects requiring a tailored plan.",
                   icon: Layers,
                 },
               ].map((item) => {
@@ -413,21 +372,21 @@ STUDIO        : Melbourne & Sydney • Australia
           </div>
         )}
 
-        {/* STEP 2: Tell us your story */}
+        {/* STEP 2: Project Overview */}
         {currentStep === 2 && (
           <div className="space-y-6 animate-fade-in">
             <div>
               <h2 className="text-2xl sm:text-3xl font-display font-medium text-brand-teal">
-                Tell us your story.
+                Tell us about your project.
               </h2>
               <p className="text-sm text-brand-teal/70 mt-2 font-light">
-                Give us the emotional and narrative heartbeat of what you want viewers to feel.
+                Share what you are trying to achieve and what you would like viewers to take away.
               </p>
             </div>
 
             <div className="space-y-2">
               <label htmlFor="description" className="block text-xs font-mono uppercase tracking-wider text-brand-teal font-semibold">
-                Project Concept & Logline <span className="text-[var(--gold-deep)]">*</span>
+                Project Concept &amp; Details <span className="text-[var(--gold-deep)]">*</span>
               </label>
               <textarea
                 id="description"
@@ -435,7 +394,7 @@ STUDIO        : Melbourne & Sydney • Australia
                 maxLength={2000}
                 value={formData.description}
                 onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-                placeholder="What is the story, subject matter, or song about? What makes it unique?"
+                placeholder="What is the video about? Share key moments, locations, or goals..."
                 className="w-full bg-[#F8F9FA] border border-brand-teal/20 focus:border-brand-gold focus:bg-white p-4 rounded-sm text-base sm:text-sm text-brand-teal placeholder-[#5A6778] focus:outline-none"
               />
               {errors.description && (
@@ -448,7 +407,7 @@ STUDIO        : Melbourne & Sydney • Australia
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
               <div className="space-y-2">
                 <label htmlFor="goals" className="block text-xs font-mono uppercase tracking-wider text-brand-teal font-semibold">
-                  Creative Ambition / Core Objective
+                  Main Goal (Optional)
                 </label>
                 <input
                   id="goals"
@@ -456,14 +415,14 @@ STUDIO        : Melbourne & Sydney • Australia
                   maxLength={300}
                   value={formData.creativeGoals}
                   onChange={(e) => setFormData({ ...formData, creativeGoals: e.target.value })}
-                  placeholder="e.g. Festival premiere, viral music release, Series-B fundraise"
+                  placeholder="e.g. Property listing, social media campaign, song release"
                   className="w-full bg-[#F8F9FA] border border-brand-teal/20 focus:border-brand-gold focus:bg-white p-3.5 rounded-sm text-base sm:text-sm text-brand-teal placeholder-[#5A6778] focus:outline-none"
                 />
               </div>
 
               <div className="space-y-2">
                 <label htmlFor="audience" className="block text-xs font-mono uppercase tracking-wider text-brand-teal font-semibold">
-                  Intended Audience
+                  Intended Audience (Optional)
                 </label>
                 <input
                   id="audience"
@@ -471,7 +430,7 @@ STUDIO        : Melbourne & Sydney • Australia
                   maxLength={200}
                   value={formData.audience}
                   onChange={(e) => setFormData({ ...formData, audience: e.target.value })}
-                  placeholder="e.g. Australian music fans, enterprise buyers, cultural patrons"
+                  placeholder="e.g. Local customers, home buyers, listeners, event guests"
                   className="w-full bg-[#F8F9FA] border border-brand-teal/20 focus:border-brand-gold focus:bg-white p-3.5 rounded-sm text-base sm:text-sm text-brand-teal placeholder-[#5A6778] focus:outline-none"
                 />
               </div>
@@ -479,7 +438,7 @@ STUDIO        : Melbourne & Sydney • Australia
 
             <div className="space-y-2">
               <label htmlFor="refs" className="block text-xs font-mono uppercase tracking-wider text-brand-teal/70 font-semibold">
-                Reference Links / Visual Moodboards (Optional)
+                Reference Links or Inspiration (Optional)
               </label>
               <input
                 id="refs"
@@ -487,22 +446,22 @@ STUDIO        : Melbourne & Sydney • Australia
                 maxLength={500}
                 value={formData.referenceLinks}
                 onChange={(e) => setFormData({ ...formData, referenceLinks: e.target.value })}
-                placeholder="Vimeo, YouTube, or Pinterest links that evoke the mood you envision..."
+                placeholder="Paste any links or examples of videos whose style you like..."
                 className="w-full bg-[#F8F9FA] border border-brand-teal/20 focus:border-brand-gold focus:bg-white p-3.5 rounded-sm text-base sm:text-sm text-brand-teal placeholder-[#5A6778] focus:outline-none"
               />
             </div>
           </div>
         )}
 
-        {/* STEP 3: Logistics & Scope */}
+        {/* STEP 3: Logistics, Location & Custom Budget */}
         {currentStep === 3 && (
           <div className="space-y-6 animate-fade-in">
             <div>
               <h2 className="text-2xl sm:text-3xl font-display font-medium text-brand-teal">
-                Project details & practical parameters.
+                Timeline, location &amp; budget.
               </h2>
               <p className="text-sm text-brand-teal/70 mt-2 font-light">
-                Clarifying timeline, geographical parameters, and realistic production resources.
+                Share your ideal timeframe, filming location, and the budget you have in mind.
               </p>
             </div>
 
@@ -525,23 +484,31 @@ STUDIO        : Melbourne & Sydney • Australia
                   maxLength={150}
                   value={formData.location}
                   onChange={(e) => setFormData({ ...formData, location: e.target.value })}
-                  placeholder="e.g. Northern Adelaide, Barossa Valley, Studio"
+                  placeholder="e.g. Northern Adelaide, Barossa Valley"
                   className="w-full bg-[#F8F9FA] border border-brand-teal/20 focus:border-brand-gold focus:bg-white p-3.5 rounded-sm text-base sm:text-sm text-brand-teal focus:outline-none"
                 />
               </div>
             </div>
 
-            <CustomSelect
-              id="budget"
-              label="Anticipated Budget Range (AUD)"
-              value={formData.budget}
-              onChange={(val) => setFormData({ ...formData, budget: val })}
-              options={WIZARD_BUDGET_OPTIONS}
-            />
+            {/* Customer-Entered Budget Amount */}
+            <div className="space-y-2">
+              <label htmlFor="wizard-budget" className="block text-xs font-mono uppercase tracking-wider text-brand-teal font-semibold">
+                Your Budget Amount (AUD)
+              </label>
+              <input
+                id="wizard-budget"
+                type="text"
+                maxLength={80}
+                value={formData.budget}
+                onChange={(e) => setFormData({ ...formData, budget: e.target.value })}
+                placeholder="Enter your budget amount (e.g. $1,500 AUD)"
+                className="w-full bg-[#F8F9FA] border border-brand-teal/20 focus:border-brand-gold focus:bg-white p-3.5 rounded-sm text-base sm:text-sm text-brand-teal placeholder-[#5A6778] focus:outline-none"
+              />
+            </div>
 
             <div className="space-y-2">
               <label htmlFor="special" className="block text-xs font-mono uppercase tracking-wider text-brand-teal/70 font-semibold">
-                Special Requirements (Drone, Underwater, Stunts, High-Speed, etc.)
+                Additional Notes or Requirements (Optional)
               </label>
               <textarea
                 id="special"
@@ -549,7 +516,7 @@ STUDIO        : Melbourne & Sydney • Australia
                 maxLength={1500}
                 value={formData.specialRequirements}
                 onChange={(e) => setFormData({ ...formData, specialRequirements: e.target.value })}
-                placeholder="Any technical stunts, night shoots, licensed talent, or remote permits needed..."
+                placeholder="Any specific dates, venue access details, or extra requests..."
                 className="w-full bg-[#F8F9FA] border border-brand-teal/20 focus:border-brand-gold focus:bg-white p-4 rounded-sm text-base sm:text-sm text-brand-teal placeholder-[#5A6778] focus:outline-none"
               />
             </div>
@@ -564,7 +531,7 @@ STUDIO        : Melbourne & Sydney • Australia
                 Who are we speaking with?
               </h2>
               <p className="text-sm text-brand-teal/70 mt-2 font-light">
-                Your direct contact details so our creative team can follow up.
+                Share your details so we can confirm your consultation.
               </p>
             </div>
 
@@ -580,7 +547,7 @@ STUDIO        : Melbourne & Sydney • Australia
                   maxLength={120}
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                  placeholder="e.g. Harrison Vance"
+                  placeholder="Your full name"
                   className="w-full bg-[#F8F9FA] border border-brand-teal/20 focus:border-brand-gold focus:bg-white p-3.5 rounded-sm text-base sm:text-sm text-brand-teal focus:outline-none"
                 />
                 {errors.name && (
@@ -601,7 +568,7 @@ STUDIO        : Melbourne & Sydney • Australia
                   maxLength={160}
                   value={formData.email}
                   onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                  placeholder="h.vance@company.com.au"
+                  placeholder="you@example.com.au"
                   className="w-full bg-[#F8F9FA] border border-brand-teal/20 focus:border-brand-gold focus:bg-white p-3.5 rounded-sm text-base sm:text-sm text-brand-teal focus:outline-none"
                 />
                 {errors.email && (
@@ -615,7 +582,7 @@ STUDIO        : Melbourne & Sydney • Australia
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
               <div className="space-y-2">
                 <label htmlFor="step4-company" className="block text-xs font-mono uppercase tracking-wider text-brand-teal/70 font-semibold">
-                  Organisation / Label / Production Company (Optional)
+                  Business / Organisation (Optional)
                 </label>
                 <input
                   id="step4-company"
@@ -623,7 +590,7 @@ STUDIO        : Melbourne & Sydney • Australia
                   maxLength={150}
                   value={formData.company}
                   onChange={(e) => setFormData({ ...formData, company: e.target.value })}
-                  placeholder="e.g. Modular Sound / Independent"
+                  placeholder="Your business or artist name"
                   className="w-full bg-[#F8F9FA] border border-brand-teal/20 focus:border-brand-gold focus:bg-white p-3.5 rounded-sm text-base sm:text-sm text-brand-teal focus:outline-none"
                 />
               </div>
@@ -646,69 +613,35 @@ STUDIO        : Melbourne & Sydney • Australia
           </div>
         )}
 
-        {/* STEP 5: Consultation Preference & Interactive Calendar Preview */}
+        {/* STEP 5: Consultation Date & Time */}
         {currentStep === 5 && (
           <div className="space-y-8 animate-fade-in">
             <div>
               <h2 className="text-2xl sm:text-3xl font-display font-medium text-brand-teal">
-                Schedule a Creative Discovery Session.
+                Choose a Preferred Consultation Time.
               </h2>
               <p className="text-sm text-brand-teal/70 mt-2 font-light">
-                Choose your preferred dialogue channel and select a provisional time slot to review your brief directly with our director.
+                Pick a preferred date and time to talk through your project, expectations, planning, filming, editing and revisions.
               </p>
             </div>
 
-            {/* Consultation Channel Selection */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-              {[
-                { id: "video", label: "Video Call (30 min)", desc: "Direct face-to-face creative session" },
-                { id: "email", label: "Detailed Email Review", desc: "Written feasibility and breakdown" },
-                { id: "whatsapp", label: "WhatsApp Audio", desc: "Direct voice messaging conversation" },
-              ].map((opt) => (
-                <button
-                  key={opt.id}
-                  type="button"
-                  onClick={() =>
-                    setFormData({ ...formData, consultationType: opt.id as "video" | "email" | "whatsapp" })
-                  }
-                  className={`p-4 text-left border rounded-sm transition-all ${
-                    formData.consultationType === opt.id
-                      ? "border-brand-gold bg-brand-teal text-white ring-1 ring-brand-gold shadow-md"
-                      : "border-brand-teal/20 bg-[#F8F9FA] hover:border-brand-gold hover:bg-white text-brand-teal"
-                  }`}
-                >
-                  <span className={`text-xs font-mono uppercase tracking-wider block font-semibold ${
-                    formData.consultationType === opt.id ? "text-brand-gold" : "text-brand-teal"
-                  }`}>
-                    {opt.label}
-                  </span>
-                  <p className={`text-xs mt-1 ${
-                    formData.consultationType === opt.id ? "text-white/80" : "text-brand-teal/70"
-                  }`}>
-                    {opt.desc}
-                  </p>
-                </button>
-              ))}
-            </div>
-
-            {/* Frontend Demo Calendar & Slot Picker */}
             <div className="bg-[#F8F9FA] border border-brand-teal/20 p-4 sm:p-6 rounded-sm space-y-6">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-brand-teal/20">
                 <div className="flex items-center space-x-2 text-[var(--gold-deep)]">
                   <CalendarIcon className="w-4 h-4" />
                   <span className="text-xs font-mono uppercase tracking-wider font-semibold">
-                    Select a Discovery Call Slot
+                    Requested Consultation Window
                   </span>
                 </div>
                 <span className="text-xs font-mono text-brand-teal/70 uppercase">
-                  Times in AEDT (Melbourne / Sydney)
+                  Times in ACDT (Adelaide, SA)
                 </span>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <div>
                   <span className="text-xs font-mono text-brand-teal/80 block mb-2 font-medium">
-                    Available Consultation Dates:
+                    Preferred Dates:
                   </span>
                   <div className="grid grid-cols-3 gap-2">
                     {["2026-11-16", "2026-11-17", "2026-11-18", "2026-11-19", "2026-11-20", "2026-11-23"].map(
@@ -735,10 +668,10 @@ STUDIO        : Melbourne & Sydney • Australia
 
                 <div>
                   <span className="text-xs font-mono text-brand-teal/80 block mb-2 font-medium">
-                    Available Slots:
+                    Preferred Time Slots:
                   </span>
                   <div className="grid grid-cols-2 gap-2">
-                    {["10:00 AM AEDT", "11:30 AM AEDT", "02:00 PM AEDT", "04:30 PM AEDT"].map(
+                    {["10:00 AM ACDT", "11:30 AM ACDT", "02:00 PM ACDT", "04:30 PM ACDT"].map(
                       (slot) => {
                         const isSelected = formData.selectedTimeSlot === slot;
                         return (
@@ -762,7 +695,7 @@ STUDIO        : Melbourne & Sydney • Australia
               </div>
 
               <div className="text-xs font-mono text-brand-teal/70 pt-2 border-t border-brand-teal/15">
-                *Requested consultation slots are preferred times subject to creative director confirmation. There is no fee or booking deposit required.
+                *Requested consultation slots are preferred times subject to confirmation within 24 hours. No fee or booking deposit is required.
               </div>
             </div>
           </div>
@@ -779,13 +712,13 @@ STUDIO        : Melbourne & Sydney • Australia
             <div className="space-y-1">
               <p className="font-medium text-red-900">{submissionError}</p>
               <p className="text-xs text-red-700 font-mono">
-                Your entries in steps 1 to 5 have been retained. Please click &quot;Retry Submission&quot; below or contact our production team at collaborate@boitumelobproductions.com.au.
+                Your entries in steps 1 to 5 have been retained. Please click &quot;Retry Submission&quot; below.
               </p>
             </div>
           </div>
         )}
 
-        {/* Step Navigation Controls (Back & Next / Submit) */}
+        {/* Step Navigation Controls */}
         <div className="mt-10 pt-6 border-t border-brand-teal/20 flex items-center justify-between">
           {currentStep > 1 ? (
             <button
@@ -804,7 +737,7 @@ STUDIO        : Melbourne & Sydney • Australia
             <button
               type="button"
               onClick={handleNext}
-              className="inline-flex items-center space-x-2 text-xs uppercase tracking-[0.2em] font-semibold bg-brand-gold text-brand-black px-7 py-3.5 rounded-sm hover:bg-brand-gold-light transition-all shadow-md"
+              className="inline-flex items-center space-x-2 text-xs uppercase font-mono tracking-[0.18em] font-semibold bg-brand-teal text-white hover:bg-brand-gold hover:text-brand-black px-7 py-3.5 rounded-sm transition-all duration-300 shadow-md"
             >
               <span>Continue</span>
               <ArrowRight className="w-4 h-4" />
@@ -812,14 +745,14 @@ STUDIO        : Melbourne & Sydney • Australia
           ) : (
             <button
               type="button"
-              disabled={isSubmitting}
               onClick={handleSubmit}
-              className="inline-flex items-center space-x-2 text-xs uppercase tracking-[0.2em] font-semibold bg-brand-gold text-brand-black px-8 py-3.5 rounded-sm hover:bg-brand-gold-light transition-all shadow-xl disabled:opacity-60"
+              disabled={isSubmitting}
+              className="inline-flex items-center space-x-2.5 text-xs uppercase font-mono tracking-[0.18em] font-semibold bg-brand-gold text-brand-black hover:bg-brand-gold-light px-8 py-3.5 rounded-sm transition-all duration-300 shadow-md disabled:opacity-60"
             >
               {isSubmitting ? (
                 <>
                   <Loader2 className="w-4 h-4 animate-spin" />
-                  <span>Logging Brief...</span>
+                  <span>Submitting Brief...</span>
                 </>
               ) : submissionError ? (
                 <>
@@ -828,7 +761,7 @@ STUDIO        : Melbourne & Sydney • Australia
                 </>
               ) : (
                 <>
-                  <span>Submit Creative Brief</span>
+                  <span>Submit Project Brief</span>
                   <Send className="w-4 h-4" />
                 </>
               )}
@@ -839,4 +772,3 @@ STUDIO        : Melbourne & Sydney • Australia
     </div>
   );
 }
-

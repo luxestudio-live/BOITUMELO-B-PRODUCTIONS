@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Cinzel } from "next/font/google";
+import { Inter, Cinzel, Arvo } from "next/font/google";
 import "./globals.css";
 
 const inter = Inter({
@@ -15,6 +15,13 @@ const cinzel = Cinzel({
   weight: ["400", "600", "700", "800"],
 });
 
+const arvo = Arvo({
+  subsets: ["latin"],
+  variable: "--font-logo",
+  display: "swap",
+  weight: ["400", "700"],
+});
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://boitumelo-b-productions.theluxestudio.in"),
   title: {
@@ -27,16 +34,13 @@ export const metadata: Metadata = {
   category: "entertainment",
   classification: "Film and Video Production",
   keywords: [
-    "Video production Australia",
-    "Cinematic film studio Melbourne Sydney",
-    "Documentary film production Australia",
-    "Music video director Australia",
-    "Brand film production",
-    "Corporate video production Australia",
-    "Commercial video production",
+    "Video production Adelaide",
+    "Videographer Northern Adelaide",
+    "Business video production Australia",
+    "Real estate video production Adelaide",
+    "Music video director Adelaide",
+    "Event videography South Australia",
     "Boitumelo B Productions",
-    "Australian cinema director",
-    "35mm film production",
   ],
   authors: [{ name: "BOITUMELO B PRODUCTIONS", url: "https://boitumelo-b-productions.theluxestudio.in" }],
   creator: "BOITUMELO B PRODUCTIONS",
@@ -112,21 +116,18 @@ const jsonLd = {
   address: {
     "@type": "PostalAddress",
     addressCountry: "AU",
-    addressRegion: "Victoria / New South Wales",
+    addressRegion: "Northern Adelaide, South Australia",
   },
   areaServed: {
     "@type": "Country",
     name: "Australia",
   },
-  priceRange: "$$$",
   knowsAbout: [
-    "Documentary Cinema",
-    "Music Video Production",
-    "Brand Commercials",
-    "Corporate Film",
-    "35mm Anamorphic Cinematography",
-    "Color Grading",
-    "Ambisonic Sound Design",
+    "Business Videos",
+    "Real Estate Videos",
+    "Music Videos",
+    "Event Videography",
+    "Video Filming & Editing",
   ],
 };
 
@@ -144,7 +145,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en-AU" className={`${inter.variable} ${cinzel.variable}`}>
+    <html lang="en-AU" className={`${inter.variable} ${cinzel.variable} ${arvo.variable}`}>
       <head>
         <meta name="theme-color" content="#FFFFFF" />
         <link rel="icon" href="/favicon.ico" sizes="any" />
