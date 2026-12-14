@@ -11,7 +11,7 @@ import {
 } from "lucide-react";
 
 export const metadata = {
-  title: "About Our Studio | Videographer Northern Adelaide",
+  title: "About",
   description:
     "Discover the story and filming philosophy behind Boitumelo B Productions. Operating as a one-person crew in Northern Adelaide since directing at age 12.",
 };

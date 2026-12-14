@@ -10,7 +10,7 @@ import CinematicTestimonials from "@/components/cinematic/CinematicTestimonials"
 import FinalFrameCTA from "@/components/cinematic/FinalFrameCTA";
 
 export const metadata = {
-  title: "Videographer Adelaide | Professional Video Services",
+  title: "Home",
   description:
     "Need a videographer in Northern Adelaide? Get professional filming and editing for businesses, real estate, music videos and events through a clear process.",
 };

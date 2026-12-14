@@ -23,7 +23,7 @@ export function generateMetadata({ params }: JournalPostPageProps) {
   if (!post) return { title: "Journal Post Not Found" };
 
   return {
-    title: `${post.title} | Journal`,
+    title: post.title,
     description: post.excerpt,
   };
 }

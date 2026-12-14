@@ -501,7 +501,7 @@ REGION        : Northern Adelaide, South Australia
                 maxLength={80}
                 value={formData.budget}
                 onChange={(e) => setFormData({ ...formData, budget: e.target.value })}
-                placeholder="Enter your budget amount (e.g. $1,500 AUD)"
+                placeholder="Enter your budget amount"
                 className="w-full bg-[#F8F9FA] border border-brand-teal/20 focus:border-brand-gold focus:bg-white p-3.5 rounded-sm text-base sm:text-sm text-brand-teal placeholder-[#5A6778] focus:outline-none"
               />
             </div>

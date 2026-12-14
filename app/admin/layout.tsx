@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Studio Portal | BOITUMELO B PRODUCTIONS",
+  title: "Studio Portal",
   description:
     "Production management console for BOITUMELO B PRODUCTIONS.",
   robots: {

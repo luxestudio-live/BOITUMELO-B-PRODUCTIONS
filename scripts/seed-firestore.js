@@ -149,12 +149,18 @@ const initialEnquiry = {
 async function seed() {
   console.log("Seeding Firestore database...");
 
-  // Attempt admin authentication if required by rules
-  try {
-    await signInWithEmailAndPassword(auth, "admin@boitumelobproductions.com", "BoitumeloAdmin2026!");
-    console.log("✓ Authenticated as Superadmin for rule authorization");
-  } catch {
-    console.log("Note: Proceeding without Firebase Auth session");
+  // Attempt admin authentication using environment variables if provided
+  const adminEmail = process.env.FIREBASE_ADMIN_EMAIL;
+  const adminPassword = process.env.FIREBASE_ADMIN_PASSWORD;
+  if (adminEmail && adminPassword) {
+    try {
+      await signInWithEmailAndPassword(auth, adminEmail, adminPassword);
+      console.log("✓ Authenticated as Superadmin for rule authorization");
+    } catch {
+      console.log("Note: Proceeding without Firebase Auth session");
+    }
+  } else {
+    console.log("Note: Set FIREBASE_ADMIN_EMAIL and FIREBASE_ADMIN_PASSWORD env vars to authenticate before seeding.");
   }
 
   try {

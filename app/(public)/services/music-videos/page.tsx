@@ -2,7 +2,7 @@ import { servicesData } from "@/data/services";
 import ServiceDetailView from "@/components/public/ServiceDetailView";
 
 export const metadata = {
-  title: "Music Video Production Adelaide | Boitumelo B Productions",
+  title: "Music Videos",
   description:
     "Looking for a music video videographer in Adelaide? Collaborate on concept, location filming, and rhythmic editing through a clear process.",
 };

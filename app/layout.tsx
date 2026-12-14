@@ -25,8 +25,8 @@ const arvo = Arvo({
 export const metadata: Metadata = {
   metadataBase: new URL("https://boitumelo-b-productions.theluxestudio.in"),
   title: {
-    default: "BOITUMELO B PRODUCTIONS | Film & Video Production Australia",
-    template: "%s | BOITUMELO B PRODUCTIONS",
+    default: "Home | Boitumelo B Productions",
+    template: "%s | Boitumelo B Productions",
   },
   description:
     "Australian creative production studio specialising in cinematic documentary filmmaking, visionary music videos, corporate narratives, and commercial films. Stories worth feeling.",

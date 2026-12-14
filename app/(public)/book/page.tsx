@@ -2,7 +2,7 @@ import BookingBriefWizard from "@/components/public/BookingBriefWizard";
 import { Calendar, Sparkles } from "lucide-react";
 
 export const metadata = {
-  title: "Book a Video Consultation | Videographer Northern Adelaide",
+  title: "Book a Project Consultation",
   description:
     "Book a date and time to discuss your video project, expectations, planning, payments, filming, editing and revisions in Northern Adelaide.",
 };

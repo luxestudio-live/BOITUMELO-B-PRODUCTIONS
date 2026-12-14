@@ -1,12 +1,8 @@
 import { signInWithEmailAndPassword, signOut, onAuthStateChanged, User } from "firebase/auth";
 import { auth } from "./firebase";
 
-export const SUPERADMIN_CREDENTIALS = {
-  email: "admin@boitumelobproductions.com",
-  password: "BoitumeloAdmin2026!",
-  name: "Boitumelo B. (Superadmin)",
-  role: "superadmin",
-};
+const AUTHORIZED_ADMIN_EMAIL =
+  (process.env.NEXT_PUBLIC_ADMIN_EMAIL || "admin@boitumelobproductions.com").toLowerCase();
 
 const AUTH_STORAGE_KEY = "boitumelo_admin_session";
 
@@ -23,13 +19,12 @@ export async function loginAdmin(
   const normalizedEmail = email.trim().toLowerCase();
   const normalizedPass = pass.trim();
 
-  // 1. Authenticate with Firebase Authentication
   try {
     const cred = await signInWithEmailAndPassword(auth, normalizedEmail, normalizedPass);
     const tokenResult = await cred.user.getIdTokenResult();
     const isAuthorized =
       tokenResult.claims.admin === true ||
-      cred.user.email?.toLowerCase() === SUPERADMIN_CREDENTIALS.email.toLowerCase();
+      cred.user.email?.toLowerCase() === AUTHORIZED_ADMIN_EMAIL;
 
     if (!isAuthorized) {
       await signOut(auth);
@@ -45,31 +40,16 @@ export async function loginAdmin(
       role: "superadmin",
     };
     return { success: true, user };
-  } catch (firebaseErr: any) {
-    // 2. Allow fallback for authorized studio Superadmin credentials in offline development
-    if (
-      normalizedEmail === SUPERADMIN_CREDENTIALS.email.toLowerCase() &&
-      normalizedPass === SUPERADMIN_CREDENTIALS.password
-    ) {
-      const user: AdminUser = {
-        email: SUPERADMIN_CREDENTIALS.email,
-        name: SUPERADMIN_CREDENTIALS.name,
-        role: SUPERADMIN_CREDENTIALS.role,
-      };
-      if (typeof window !== "undefined") {
-        sessionStorage.setItem("boitumelo_local_admin_session", JSON.stringify(user));
-      }
-      return { success: true, user };
-    }
-
+  } catch (firebaseErr: unknown) {
+    const code = (firebaseErr as { code?: string })?.code;
     let errorMessage = "Invalid admin credentials. Please verify your email and password.";
     if (
-      firebaseErr?.code === "auth/user-not-found" ||
-      firebaseErr?.code === "auth/wrong-password" ||
-      firebaseErr?.code === "auth/invalid-credential"
+      code === "auth/user-not-found" ||
+      code === "auth/wrong-password" ||
+      code === "auth/invalid-credential"
     ) {
       errorMessage = "Invalid email or password.";
-    } else if (firebaseErr?.code === "auth/too-many-requests") {
+    } else if (code === "auth/too-many-requests") {
       errorMessage = "Too many failed attempts. Please try again later.";
     }
 
@@ -89,22 +69,6 @@ export async function logoutAdmin(): Promise<void> {
   }
 }
 
-export function getStoredAdminUser(): AdminUser | null {
-  if (typeof window === "undefined") return null;
-  // Fallback to secure session storage only for verified local developer session
-  const raw = sessionStorage.getItem("boitumelo_local_admin_session");
-  if (!raw) return null;
-  try {
-    const parsed = JSON.parse(raw) as AdminUser;
-    if (parsed.email?.toLowerCase() === SUPERADMIN_CREDENTIALS.email.toLowerCase()) {
-      return parsed;
-    }
-    return null;
-  } catch {
-    return null;
-  }
-}
-
 export function subscribeAdminAuthState(callback: (user: AdminUser | null) => void) {
   if (typeof window === "undefined") return () => {};
 
@@ -114,11 +78,11 @@ export function subscribeAdminAuthState(callback: (user: AdminUser | null) => vo
         const tokenResult = await fbUser.getIdTokenResult();
         const isAuthorized =
           tokenResult.claims.admin === true ||
-          fbUser.email?.toLowerCase() === SUPERADMIN_CREDENTIALS.email.toLowerCase();
+          fbUser.email?.toLowerCase() === AUTHORIZED_ADMIN_EMAIL;
 
         if (isAuthorized) {
           const user: AdminUser = {
-            email: fbUser.email || SUPERADMIN_CREDENTIALS.email,
+            email: fbUser.email || AUTHORIZED_ADMIN_EMAIL,
             name: fbUser.displayName || "Superadmin",
             role: "superadmin",
           };
@@ -128,13 +92,6 @@ export function subscribeAdminAuthState(callback: (user: AdminUser | null) => vo
       } catch {
         // Token retrieval failure
       }
-    }
-
-    // Check verified local development session
-    const localUser = getStoredAdminUser();
-    if (localUser) {
-      callback(localUser);
-      return;
     }
 
     callback(null);

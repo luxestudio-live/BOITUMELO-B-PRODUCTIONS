@@ -15,7 +15,7 @@ import {
 } from "lucide-react";
 
 export const metadata = {
-  title: "Video Services Adelaide | Filming & Editing",
+  title: "Services",
   description:
     "Get filming and video editing in Northern Adelaide for businesses, real estate, music videos and events. Start with a clear project brief and plan.",
 };

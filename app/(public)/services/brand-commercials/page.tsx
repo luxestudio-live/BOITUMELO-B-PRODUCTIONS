@@ -2,7 +2,7 @@ import { servicesData } from "@/data/services";
 import ServiceDetailView from "@/components/public/ServiceDetailView";
 
 export const metadata = {
-  title: "Business Video Services Adelaide | Filming & Editing",
+  title: "Businesses",
   description:
     "Need better business video content? Get filming and editing in Northern Adelaide with a clear brief, pre-production process and project consultation.",
 };

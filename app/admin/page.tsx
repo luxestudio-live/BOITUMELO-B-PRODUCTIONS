@@ -1,7 +1,7 @@
 import AdminDashboard from "@/components/admin/AdminDashboard";
 
 export const metadata = {
-  title: "Studio Portal | BOITUMELO B PRODUCTIONS",
+  title: "Studio Portal",
   description: "Production Content Management Console for BOITUMELO B PRODUCTIONS.",
 };
 

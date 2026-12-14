@@ -41,14 +41,14 @@ export const journalPosts: JournalPost[] = [
       {
         paragraphs: [
           "One of the most common misconceptions in video production is that any rough moment can simply be rescued during editing. In reality, post-production works best when the foundations are already strong.",
-          "Before a single minute of footage is recorded, taking time to align on goals, locations, timing, and key shots saves hours of guesswork and prevents expensive reshoots.",
+          "Before a single minute of footage is recorded, taking time to align on goals, locations, timing, and key shots saves hours of guesswork and prevents expensive re-shoots.",
         ],
       },
       {
         heading: "What a Clear Project Brief Covers",
         paragraphs: [
           "A practical brief does not need complicated industry terminology. It simply answers four straightforward questions: who will watch the video, what message needs to land, where and when filming happens, and how the finished video will be used.",
-          "When expectations, timelines, payments, and revision stages are agreed upfront, shoot day feels calm and focused instead of rushed.",
+          "When expectations, timelines, payments, and revision stages are agreed up front, shoot day feels calm and focused instead of rushed.",
         ],
       },
       {
@@ -61,7 +61,7 @@ export const journalPosts: JournalPost[] = [
     takeaways: [
       "Clarify the purpose and target audience before locking in a shoot date.",
       "Prepare a short checklist of must-have moments, people, or spaces.",
-      "Agree on deliverables, timelines, and revisions upfront so there are no surprises.",
+      "Agree on deliverables, timelines, and revisions up front so there are no surprises.",
     ],
   },
   {

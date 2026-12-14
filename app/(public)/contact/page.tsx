@@ -8,7 +8,7 @@ import {
 } from "lucide-react";
 
 export const metadata = {
-  title: "Contact Videographer Adelaide | Book a Video Consultation",
+  title: "Contact",
   description:
     "Need a videographer in Northern Adelaide? Contact the business to discuss your project, filming needs, editing and the next steps.",
 };

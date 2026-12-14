@@ -23,10 +23,10 @@ export function generateMetadata({ params }: ProjectPageProps) {
   if (!project) return { title: "Story Not Found" };
 
   return {
-    title: `${project.title} | BOITUMELO B PRODUCTIONS`,
+    title: project.title,
     description: project.logline,
     openGraph: {
-      title: `${project.title} — BOITUMELO B PRODUCTIONS`,
+      title: `${project.title} | Boitumelo B Productions`,
       description: project.logline,
       images: [{ url: project.heroPoster }],
     },

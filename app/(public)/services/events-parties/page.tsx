@@ -3,7 +3,7 @@ import { servicesData } from "@/data/services";
 import ServiceDetailView from "@/components/public/ServiceDetailView";
 
 export const metadata = {
-  title: "Event Videographer Adelaide | Event Video Services",
+  title: "Events",
   description:
     "Looking for event videography in Adelaide? Plan your project, capture your event and receive an edited video through a clear filming process.",
 };

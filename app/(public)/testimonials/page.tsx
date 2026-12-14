@@ -5,7 +5,7 @@ import { sampleTestimonials } from "@/data/testimonials";
 import { ArrowUpRight, Quote } from "lucide-react";
 
 export const metadata = {
-  title: "Client Testimonials | Videographer Adelaide",
+  title: "Testimonial",
   description:
     "Hear from customers who partnered with Boitumelo B Productions for businesses, real estate, music videos and events.",
 };

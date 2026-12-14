@@ -228,7 +228,7 @@ export default function ContactForm() {
           maxLength={80}
           value={formData.budget}
           onChange={(e) => setFormData({ ...formData, budget: e.target.value })}
-          placeholder="Enter your budget amount (e.g. $1,500 AUD)"
+          placeholder="Enter your budget amount"
           className="w-full bg-[#F8F9FA] border border-brand-teal/20 focus:border-brand-gold focus:bg-white px-4 py-3 rounded-sm text-base sm:text-sm text-brand-teal placeholder-[#5A6778] focus:outline-none transition-colors"
         />
       </div>

@@ -12,12 +12,10 @@ import {
   EyeOff,
   AlertCircle,
   ExternalLink,
-  Sparkles,
 } from "lucide-react";
 import { getAssetPath } from "@/lib/asset-path";
 import {
   loginAdmin,
-  SUPERADMIN_CREDENTIALS,
   AdminUser,
 } from "@/lib/admin-auth";
 
@@ -53,12 +51,6 @@ export default function AdminLoginForm({ onSuccess }: AdminLoginFormProps) {
     } finally {
       setIsLoading(false);
     }
-  };
-
-  const handleAutofillSuperadmin = () => {
-    setEmail(SUPERADMIN_CREDENTIALS.email);
-    setPassword(SUPERADMIN_CREDENTIALS.password);
-    setErrorMessage(null);
   };
 
   return (
@@ -175,22 +167,6 @@ export default function AdminLoginForm({ onSuccess }: AdminLoginFormProps) {
               <ArrowRight className="w-4 h-4" />
             </button>
           </form>
-
-          {/* Quick Superadmin Autofill Button */}
-          <div className="pt-4 border-t border-white/10 space-y-2">
-            <button
-              type="button"
-              onClick={handleAutofillSuperadmin}
-              className="w-full flex items-center justify-center space-x-2 py-2 px-3 rounded bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-mono text-[var(--gold-light)] hover:text-white transition-all cursor-pointer"
-            >
-              <Sparkles className="w-3.5 h-3.5 text-[var(--gold)]" />
-              <span>Autofill Superadmin Credentials</span>
-            </button>
-            <div className="text-[11px] font-mono text-slate-400 text-center space-y-0.5">
-              <p>Email: <span className="text-slate-200">admin@boitumelobproductions.com</span></p>
-              <p>Password: <span className="text-slate-200 font-mono">BoitumeloAdmin2026!</span></p>
-            </div>
-          </div>
         </div>
       </main>
 

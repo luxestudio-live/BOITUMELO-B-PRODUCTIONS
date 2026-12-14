@@ -4,7 +4,7 @@ import { journalPosts } from "@/data/journal";
 import { ArrowUpRight, BookOpen, Layers, Lightbulb } from "lucide-react";
 
 export const metadata = {
-  title: "Journal & Blog Posts | Boitumelo B Productions",
+  title: "Journal",
   description:
     "Read video production insights, planning tips, and stories covering businesses, real estate, music videos and events in Northern Adelaide.",
 };
