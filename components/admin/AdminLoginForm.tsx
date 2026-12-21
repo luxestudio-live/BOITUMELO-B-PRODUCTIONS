@@ -63,22 +63,14 @@ export default function AdminLoginForm({ onSuccess }: AdminLoginFormProps) {
 
       {/* Top Header */}
       <header className="relative z-10 flex items-center justify-between max-w-5xl mx-auto w-full pb-6 border-b border-white/10">
-        <Link href="/" className="flex items-center space-x-3">
+        <Link href="/" className="flex items-center">
           <Image
-            src={getAssetPath("/images/logo-mark.png")}
-            alt="Boitumelo B Emblem"
-            width={68}
-            height={30}
-            className="h-7 w-auto object-contain"
+            src={getAssetPath("/images/logo-footer.png")}
+            alt="BOITUMELO B PRODUCTIONS"
+            width={200}
+            height={44}
+            className="h-8 sm:h-9 w-auto object-contain"
           />
-          <div className="flex flex-col border-l border-white/20 pl-3 py-0.5">
-            <span className="font-logo font-bold uppercase tracking-[0.12em] text-sm text-white leading-tight">
-              BOITUMELO B
-            </span>
-            <span className="font-logo font-bold text-[10px] uppercase tracking-[0.18em] text-[var(--gold)] leading-tight">
-              PRODUCTIONS
-            </span>
-          </div>
         </Link>
         <Link
           href="/"

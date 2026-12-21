@@ -73,24 +73,16 @@ export default function Footer() {
           <div className="lg:col-span-2 space-y-4">
             <Link
               href="/"
-              className="group inline-flex items-center space-x-3.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--gold)] rounded-[2px]"
+              className="group inline-flex items-center focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--gold)] rounded-[2px]"
               aria-label="BOITUMELO B PRODUCTIONS Home"
             >
               <Image
-                src={getAssetPath("/images/logo-mark.png")}
-                alt="Boitumelo B Emblem"
-                width={88}
-                height={38}
-                className="h-9 sm:h-10 w-auto object-contain transition-transform duration-250 ease-out group-hover:scale-105"
+                src={getAssetPath("/images/logo-footer.png")}
+                alt="BOITUMELO B PRODUCTIONS"
+                width={260}
+                height={56}
+                className="h-10 sm:h-12 w-auto object-contain transition-transform duration-250 ease-out group-hover:scale-[1.02]"
               />
-              <div className="flex flex-col border-l border-[rgba(255,255,255,0.18)] pl-3.5 py-0.5">
-                <span className="font-logo font-bold uppercase tracking-[0.12em] text-lg sm:text-xl text-[var(--white-on-dark)] leading-tight">
-                  BOITUMELO B
-                </span>
-                <span className="font-logo font-bold text-[11px] sm:text-xs uppercase tracking-[0.18em] text-[var(--gold)] leading-tight mt-0.5">
-                  PRODUCTIONS
-                </span>
-              </div>
             </Link>
             <p className="text-sm text-[var(--text-on-dark)] leading-relaxed max-w-sm pt-2 font-light">
               Video filming and editing in Northern Adelaide, South Australia, covering businesses, real estate, music videos and events through a clear process.
