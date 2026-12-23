@@ -1,0 +1,31 @@
+# Dependencies & build caches
+node_modules
+.next
+out
+.vercel
+.git
+
+# Local editor / AI agent / documentation tooling
+.agent
+.agents
+.impeccable
+.gemini
+.github
+scripts
+BOITUMELO_PHASE_3_REMEDIATION_AND_REGRESSION_REPORT.md
+DESIGN.md
+PRODUCT.md
+AGENTS.md
+CLAUDE.md
+GEMINI.md
+README.md
+skills-lock.json
+tsconfig.tsbuildinfo
+
+# Raw non-web source image (converted web asset lives in public/images/posters/clapper.jpg)
+public/images/clapper.heic
+
+# Local environment & secrets
+.env
+.env*.local
+*.pem

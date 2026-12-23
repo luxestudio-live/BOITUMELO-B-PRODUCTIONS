@@ -2,6 +2,9 @@
   "name": "boitumelo-b-productions",
   "version": "1.0.0",
   "private": true,
+  "engines": {
+    "node": "22.x"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -11,6 +14,7 @@
     "deploy": "next build && gh-pages -d out -t"
   },
   "dependencies": {
+    "@vercel/analytics": "^2.0.1",
     "clsx": "^2.1.1",
     "firebase": "^13.4.0",
     "framer-motion": "^11.11.17",

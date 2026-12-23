@@ -77,7 +77,7 @@ export default function Footer() {
               aria-label="BOITUMELO B PRODUCTIONS Home"
             >
               <Image
-                src={getAssetPath("/images/logo-footer.png")}
+                src={getAssetPath("/images/logo-footer-nobox.png")}
                 alt="BOITUMELO B PRODUCTIONS"
                 width={260}
                 height={56}

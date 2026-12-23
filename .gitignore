@@ -28,6 +28,8 @@ yarn-error.log*
 # local env files
 .env*.local
 .env
+.env*
+!.env.example
 
 # raw video masters (>100MB exceeds GitHub push limit)
 /videos/
@@ -39,3 +41,5 @@ next-env.d.ts
 # local tool cache
 .gemini/
 
+# vercel local project link
+.vercel

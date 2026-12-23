@@ -3,13 +3,13 @@ import { getFirestore, Firestore } from "firebase/firestore";
 import { getAuth, Auth } from "firebase/auth";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyBXYbcQ570h8WG08yokeMxhXbIw_jr3Q-4",
-  authDomain: "boitumelobproductions.firebaseapp.com",
-  projectId: "boitumelobproductions",
-  storageBucket: "boitumelobproductions.firebasestorage.app",
-  messagingSenderId: "158660004629",
-  appId: "1:158660004629:web:f4fb0d991b663831fdb71c",
-  measurementId: "G-NTWJZJEWDB",
+  apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY?.trim(),
+  authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN?.trim(),
+  projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID?.trim(),
+  storageBucket: process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET?.trim(),
+  messagingSenderId: process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID?.trim(),
+  appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID?.trim(),
+  measurementId: process.env.NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID?.trim(),
 };
 
 // Initialize or reuse existing Firebase app instance

@@ -65,7 +65,7 @@ export default function AdminLoginForm({ onSuccess }: AdminLoginFormProps) {
       <header className="relative z-10 flex items-center justify-between max-w-5xl mx-auto w-full pb-6 border-b border-white/10">
         <Link href="/" className="flex items-center">
           <Image
-            src={getAssetPath("/images/logo-footer.png")}
+            src={getAssetPath("/images/logo-footer-nobox.png")}
             alt="BOITUMELO B PRODUCTIONS"
             width={200}
             height={44}

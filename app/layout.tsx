@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Cinzel, Arvo } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 
 const inter = Inter({
@@ -157,6 +158,7 @@ export default function RootLayout({
       </head>
       <body className="bg-[var(--bg)] text-[var(--ink)] selection:bg-[var(--gold)] selection:text-[var(--ink)] antialiased font-sans">
         {children}
+        <Analytics />
       </body>
     </html>
   );
