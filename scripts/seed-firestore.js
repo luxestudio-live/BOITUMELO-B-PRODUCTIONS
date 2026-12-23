@@ -111,7 +111,7 @@ const initialSettings = {
   studioName: "BOITUMELO B PRODUCTIONS",
   tagline: "Cinematic Videographer Northern Adelaide",
   supportingCopy: "Filming and video editing across Northern Adelaide for business, real estate, parties and events through a clear process.",
-  email: "boitumelobproductions@gmail.com",
+  email: "customersupportbbproductions@gmail.com",
   phone: "0432 027 826",
   whatsapp: "0432 027 826",
   instagram: "https://www.instagram.com/boitumelobproductions?jplx=MW81ZnRuNWZoemZ6dw%3D%3D&utm_source=qr",

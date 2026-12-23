@@ -115,7 +115,7 @@ const jsonLd = {
   url: "https://boitumelo-b-productions.theluxestudio.in",
   logo: "https://boitumelo-b-productions.theluxestudio.in/images/logo.png",
   image: "https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?auto=format&fit=crop&w=1200&h=630&q=85",
-  email: "hello@boitumelobproductions.com.au",
+  email: "customersupportbbproductions@gmail.com",
   address: {
     "@type": "PostalAddress",
     addressCountry: "AU",

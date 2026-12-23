@@ -42,7 +42,7 @@ import {
   MockEnquiry,
   MockMediaItem,
 } from "@/data/admin-mock";
-import { siteConfig } from "@/data/site-config";
+import { siteConfig, resolveContactEmail } from "@/data/site-config";
 import { getAssetPath } from "@/lib/asset-path";
 import {
   subscribeEnquiries,
@@ -182,6 +182,7 @@ export default function AdminDashboard() {
         setSettingsForm((prev) => ({
           ...prev,
           ...data,
+          email: resolveContactEmail(data.email),
         }));
       }
     });

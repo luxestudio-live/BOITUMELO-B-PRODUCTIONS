@@ -35,7 +35,7 @@ export const siteConfig: SiteConfig = {
   heroHeadline: "Professional videos. Clear process.",
   location: "Northern Adelaide, South Australia",
   serviceRegion: "Northern Adelaide & Surrounding Suburbs • South Australia",
-  email: "collaborate@boitumelobproductions.com.au",
+  email: "customersupportbbproductions@gmail.com",
   phone: "+61 (0) 400 000 000",
   whatsapp: "+61400000000",
   whatsappDisplay: "+61 400 000 000",
@@ -76,4 +76,17 @@ export const siteConfig: SiteConfig = {
     },
   ],
 };
+
+const LEGACY_PLACEHOLDER_EMAILS = new Set([
+  "collaborate@boitumelobproductions.com.au",
+  "hello@boitumelobproductions.com.au",
+]);
+
+export function resolveContactEmail(email?: string | null): string {
+  const trimmed = email?.trim();
+  if (!trimmed || LEGACY_PLACEHOLDER_EMAILS.has(trimmed.toLowerCase())) {
+    return siteConfig.email;
+  }
+  return trimmed;
+}
 

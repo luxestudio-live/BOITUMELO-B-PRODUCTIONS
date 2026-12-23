@@ -1,7 +1,9 @@
 import Link from "next/link";
 import ContactForm from "@/components/public/ContactForm";
+import { siteConfig } from "@/data/site-config";
 import {
   MapPin,
+  Mail,
   ArrowUpRight,
   Calendar,
   FileText,
@@ -114,6 +116,25 @@ export default function ContactPage() {
                   <span>Book a Project Consultation</span>
                   <ArrowUpRight className="w-4 h-4" />
                 </Link>
+              </div>
+            </div>
+
+            {/* Direct Email Contact Card */}
+            <div className="p-6 bg-[var(--bg-soft)] border border-[var(--line)] rounded-[2px] flex items-start space-x-3.5">
+              <Mail className="w-5 h-5 text-[var(--gold)] shrink-0 mt-0.5" />
+              <div className="text-xs text-[var(--ink-soft)] space-y-1.5 min-w-0">
+                <span className="font-medium text-[var(--ink)] uppercase font-mono block">
+                  Email Us
+                </span>
+                <a
+                  href={`mailto:${siteConfig.email}`}
+                  className="text-sm font-medium text-[var(--ink)] hover:text-[var(--gold-deep)] transition-colors duration-250 ease-out break-all inline-block focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--gold)] rounded-[2px]"
+                >
+                  {siteConfig.email}
+                </a>
+                <p className="leading-relaxed">
+                  Prefer email? Send your project details directly to our customer support inbox.
+                </p>
               </div>
             </div>
 

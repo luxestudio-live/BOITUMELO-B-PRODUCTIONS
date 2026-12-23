@@ -3,8 +3,8 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { siteConfig } from "@/data/site-config";
-import { ArrowUp, ArrowUpRight, MapPin, Instagram, Facebook, Shield } from "lucide-react";
+import { siteConfig, resolveContactEmail } from "@/data/site-config";
+import { ArrowUp, ArrowUpRight, MapPin, Mail, Instagram, Facebook, Shield } from "lucide-react";
 import { getAssetPath } from "@/lib/asset-path";
 import { subscribeSettings } from "@/lib/firebase-service";
 
@@ -23,7 +23,7 @@ export default function Footer() {
       if (data) {
         setSettings((prev) => ({
           ...prev,
-          email: data.email || prev.email,
+          email: resolveContactEmail(data.email),
           phone: data.phone || prev.phone,
           tiktok: data.tiktok || prev.tiktok,
           instagram: data.instagram || prev.instagram,
@@ -87,9 +87,20 @@ export default function Footer() {
             <p className="text-sm text-[var(--text-on-dark)] leading-relaxed max-w-sm pt-2 font-light">
               Video filming and editing in Northern Adelaide, South Australia, covering businesses, real estate, music videos and events through a clear process.
             </p>
-            <div className="pt-2 flex items-center space-x-2 text-xs text-slate-300">
-              <MapPin className="w-3.5 h-3.5 text-[var(--gold)] flex-shrink-0" />
-              <span>{siteConfig.serviceRegion}</span>
+            <div className="pt-2 space-y-2 text-xs text-slate-300">
+              <div className="flex items-center space-x-2">
+                <MapPin className="w-3.5 h-3.5 text-[var(--gold)] flex-shrink-0" />
+                <span>{siteConfig.serviceRegion}</span>
+              </div>
+              <div className="flex items-center space-x-2">
+                <Mail className="w-3.5 h-3.5 text-[var(--gold)] flex-shrink-0" />
+                <a
+                  href={`mailto:${settings.email}`}
+                  className="hover:text-[var(--gold-light)] transition-colors duration-250 ease-out break-all focus:outline-none focus-visible:ring-1 focus-visible:ring-[var(--gold)] rounded-[2px]"
+                >
+                  {settings.email}
+                </a>
+              </div>
             </div>
           </div>
 
